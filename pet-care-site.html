@@ -1,0 +1,4807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛孩子守护站 - 你的AI宠物管家</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { overflow-x: hidden; overflow-y: auto; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: linear-gradient(135deg, #FFF5EB 0%, #FFF0F5 50%, #F0FFF4 100%);
+  color: #4A3728;
+  overflow-x: hidden;
+}
+
+/* ===== Header ===== */
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(139, 90, 43, 0.08);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #8B5A2B;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #6B4F3A;
+  font-weight: 500;
+  font-size: 16px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: #FF6B9D;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #FFB347, #FF6B9D);
+  transition: width 0.3s;
+  border-radius: 2px;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.user-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #FFB347;
+  color: #FFB347;
+}
+
+.btn-outline:hover {
+  background: #FFB347;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  padding: 80px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(255, 179, 71, 0.15), rgba(255, 107, 157, 0.15));
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #FF6B9D;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: #FF6B9D;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #8B5A2B, #FF6B9D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #6B4F3A;
+  margin-bottom: 32px;
+  max-width: 500px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.hero-actions .btn {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+.hero-illustration {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-image-container {
+  width: 480px;
+  height: 480px;
+  background: linear-gradient(135deg, rgba(255, 179, 71, 0.2), rgba(255, 107, 157, 0.2));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-pets {
+  font-size: 180px;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+}
+
+.floating-element {
+  position: absolute;
+  background: white;
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-element:nth-child(2) {
+  top: 40px;
+  right: -20px;
+  animation-delay: 0.5s;
+}
+
+.floating-element:nth-child(3) {
+  bottom: 60px;
+  left: -30px;
+  animation-delay: 1s;
+}
+
+.floating-element:nth-child(4) {
+  bottom: 20px;
+  right: 20px;
+  animation-delay: 1.5s;
+}
+
+.floating-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.floating-icon.green { background: linear-gradient(135deg, #A8E6CF, #88D8B0); }
+.floating-icon.pink { background: linear-gradient(135deg, #FFB347, #FF6B9D); }
+.floating-icon.blue { background: linear-gradient(135deg, #74B9FF, #A8E6CF); }
+
+/* ===== AI Butler Section ===== */
+.ai-butler-section {
+  padding: 80px 48px;
+  background: linear-gradient(180deg, #FFF5EB, #FFF);
+}
+
+.section-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #8B5A2B;
+}
+
+.diary-year-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.diary-year-selector button {
+  background: white;
+  border: 2px solid #E8D5C4;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.diary-year-selector button:hover {
+  border-color: #FFB347;
+  background: #FFF5EB;
+}
+
+.diary-year-selector .year-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #8B5A2B;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* 日历热力图 */
+.diary-calendar {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.08);
+  margin-bottom: 32px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.calendar-header h4 {
+  font-size: 16px;
+  color: #8B5A2B;
+  margin: 0;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.calendar-nav button {
+  background: #f5f5f5;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+  padding: 4px;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.calendar-day:hover {
+  background: #FFF5EB;
+}
+
+.calendar-day.empty {
+  cursor: default;
+}
+
+.calendar-day.has-entry {
+  background: linear-gradient(135deg, rgba(255, 179, 71, 0.2), rgba(255, 107, 157, 0.2));
+  color: #8B5A2B;
+  font-weight: 500;
+}
+
+.calendar-day.today {
+  border: 2px solid #FFB347;
+  font-weight: 600;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: #999;
+}
+
+.legend-gradient {
+  display: flex;
+  gap: 2px;
+}
+
+.legend-block {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.diary-nav {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.diary-view-btn {
+  padding: 10px 20px;
+  border: 2px solid #E8D5C4;
+  border-radius: 25px;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #6B4F3A;
+}
+
+.diary-view-btn.active {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  border-color: transparent;
+}
+
+.diary-view-btn:hover:not(.active) {
+  border-color: #FFB347;
+  color: #FFB347;
+}
+
+.section-header p {
+  font-size: 18px;
+  color: #6B4F3A;
+}
+
+.ai-chat-container {
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(139, 90, 43, 0.1);
+  overflow: hidden;
+  display: flex;
+  height: 600px;
+}
+
+.chat-sidebar {
+  width: 320px;
+  background: linear-gradient(180deg, #FFF5EB, #FFF0F5);
+  padding: 32px;
+  border-right: 1px solid rgba(255, 179, 71, 0.2);
+}
+
+.chat-sidebar h3 {
+  font-size: 18px;
+  margin-bottom: 24px;
+  color: #8B5A2B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reminder-item {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.reminder-item:hover {
+  border-color: #FFB347;
+  transform: translateX(4px);
+}
+
+.reminder-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.reminder-info {
+  flex: 1;
+}
+
+.reminder-info strong {
+  display: block;
+  font-size: 14px;
+  color: #4A3728;
+  margin-bottom: 4px;
+}
+
+.reminder-info small {
+  color: #9B8B7A;
+  font-size: 12px;
+}
+
+.reminder-badge {
+  background: #FF6B9D;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.add-reminder-btn {
+  float: right;
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+.add-reminder-btn:hover { transform: scale(1.15); }
+
+.reminder-item.done {
+  opacity: 0.45;
+}
+.reminder-item.done .reminder-info strong {
+  text-decoration: line-through;
+}
+.reminder-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.reminder-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.reminder-actions button:hover { background: rgba(0,0,0,0.08); }
+
+/* === 提醒模态框 === */
+.reminder-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.reminder-modal-overlay.show { display: flex; }
+
+.reminder-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  width: 400px;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: modalIn 0.25s ease-out;
+}
+@keyframes modalIn {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.reminder-modal h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #8B5A2B;
+}
+
+.reminder-modal label {
+  display: block;
+  font-size: 13px;
+  color: #6B4F3A;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.reminder-modal input,
+.reminder-modal select,
+.reminder-modal textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #E8D5C4;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+.reminder-modal input:focus,
+.reminder-modal select:focus,
+.reminder-modal textarea:focus {
+  border-color: #FFB347;
+}
+
+.reminder-modal .btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+/* 确保移动端按钮行始终可见 */
+@media (max-width: 768px) {
+  .reminder-modal {
+    display: flex;
+    flex-direction: column;
+  }
+  .reminder-modal .btn-row {
+    margin-top: auto;
+    padding: 12px 0 4px;
+    position: sticky;
+    bottom: 0;
+    background: white;
+    z-index: 10;
+  }
+  .reminder-modal .btn-cancel,
+  .reminder-modal .btn-save {
+    min-width: 80px;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+  .reminder-modal .btn-save {
+    box-shadow: 0 2px 12px rgba(255,107,157,0.3);
+  }
+}
+.reminder-modal .btn-cancel {
+  background: #EEE;
+  color: #666;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.reminder-modal .btn-save {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 提醒类型图标映射 */
+.type-icon { font-size: 20px; }
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 24px 32px;
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chat-avatar {
+  width: 56px;
+  height: 56px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.chat-header-info h4 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.chat-header-info small {
+  opacity: 0.9;
+  font-size: 13px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #FAFAFA;
+}
+
+.message {
+  display: flex;
+  gap: 12px;
+  max-width: 70%;
+}
+
+.message.bot {
+  align-self: flex-start;
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.message.bot .message-avatar {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+}
+
+.message.user .message-avatar {
+  background: #E8D5C4;
+}
+
+.message-bubble {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4A3728;
+}
+
+.message.user .message-bubble {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+}
+
+.chat-input-area {
+  padding: 24px 32px;
+  background: white;
+  border-top: 1px solid #EEE;
+  display: flex;
+  gap: 12px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 14px 20px;
+  border: 2px solid #E8D5C4;
+  border-radius: 25px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+  font-family: inherit;
+}
+
+.chat-input:focus {
+  border-color: #FFB347;
+}
+
+.chat-send-btn {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.chat-send-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ===== Features Grid ===== */
+.features-section {
+  padding: 80px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(139, 90, 43, 0.08);
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: #FFB347;
+  box-shadow: 0 20px 60px rgba(255, 107, 157, 0.15);
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.feature-icon.food { background: linear-gradient(135deg, #FFE5B4, #FFB347); }
+.feature-icon.health { background: linear-gradient(135deg, #B4F8E5, #88D8B0); }
+.feature-icon.community { background: linear-gradient(135deg, #FFB4D5, #FF6B9D); }
+.feature-icon.diary { background: linear-gradient(135deg, #B4E5FF, #74B9FF); }
+
+.feature-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #8B5A2B;
+}
+
+.feature-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #6B4F3A;
+  transition: color 0.3s;
+}
+
+.feature-card .feature-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+  opacity: 0;
+  font-size: 13px;
+  color: #8B7A6A;
+  line-height: 1.8;
+  margin-top: 0;
+}
+.feature-card.expanded .feature-detail {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 12px;
+}
+.feature-card .expand-hint {
+  font-size: 12px;
+  color: #C4A882;
+  margin-top: 12px;
+  transition: opacity 0.3s;
+  cursor: pointer;
+}
+.feature-card.expanded .expand-hint { opacity: 0; }
+
+/* 功能CTA按钮 */
+.feature-cta {
+  margin-top: 16px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #88D8B0, #74B9FF);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.feature-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(136,216,176,0.4);
+}
+
+/* 悬停时图标动画 */
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s;
+}
+.feature-card:hover .feature-icon {
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 8px 30px rgba(255,107,157,0.18);
+}
+
+/* ===== Pet Encyclopedia ===== */
+.encyclopedia-section {
+  padding: 80px 48px;
+  background: linear-gradient(180deg, #FFF, #FFF5EB);
+}
+
+.pet-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.pet-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.1);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.pet-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 50px rgba(255, 107, 157, 0.2);
+}
+
+.pet-card-image {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  background: linear-gradient(135deg, rgba(255, 179, 71, 0.1), rgba(255, 107, 157, 0.1));
+}
+
+.pet-card-content {
+  padding: 24px;
+}
+
+.pet-card-content h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #8B5A2B;
+}
+
+.pet-card-content p {
+  font-size: 14px;
+  color: #6B4F3A;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.pet-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pet-tag {
+  background: linear-gradient(135deg, rgba(255, 179, 71, 0.15), rgba(255, 107, 157, 0.15));
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #FF6B9D;
+  font-weight: 500;
+}
+
+/* ===== 宠物卡片箭头 ===== */
+.card-arrow {
+  text-align: center;
+  padding: 8px 0 12px;
+  color: #FF6B9D;
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.pet-card.active .card-arrow {
+  transform: rotate(180deg);
+}
+
+/* ===== 百科搜索框 ===== */
+.encyclopedia-search {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  position: relative;
+}
+
+.encyclopedia-search input {
+  width: 100%;
+  padding: 16px 48px 16px 20px;
+  border: 2px solid rgba(255, 179, 71, 0.3);
+  border-radius: 60px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+  background: white;
+}
+
+.encyclopedia-search input:focus {
+  border-color: #FF6B9D;
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+}
+
+.encyclopedia-search .search-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+/* ===== 文章列表 ===== */
+.encyclopedia-articles {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  margin-top: 32px;
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.1);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.articles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(255, 179, 71, 0.2);
+}
+
+.articles-header h3 {
+  font-size: 20px;
+  color: #8B5A2B;
+}
+
+.close-articles {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.close-articles:hover {
+  background: rgba(0,0,0,0.05);
+  color: #666;
+}
+
+.articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-item {
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 245, 235, 0.5), rgba(255, 240, 245, 0.5));
+  border: 1px solid rgba(255, 179, 71, 0.15);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.article-item:hover {
+  background: linear-gradient(135deg, rgba(255, 179, 71, 0.1), rgba(255, 107, 157, 0.1));
+  transform: translateX(4px);
+}
+
+.article-item h4 {
+  font-size: 16px;
+  color: #8B5A2B;
+  margin-bottom: 8px;
+}
+
+.article-item p {
+  font-size: 14px;
+  color: #6B4F3A;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.article-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #999;
+}
+
+.article-meta .tag {
+  background: rgba(255, 107, 157, 0.1);
+  color: #FF6B9D;
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+
+/* ===== 热门百科 ===== */
+.hot-articles {
+  margin-top: 60px;
+}
+
+.hot-title {
+  font-size: 22px;
+  color: #8B5A2B;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.hot-articles-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.hot-article-item {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(139, 90, 43, 0.08);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 179, 71, 0.1);
+}
+
+.hot-article-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(255, 107, 157, 0.15);
+}
+
+.hot-article-item .article-rank {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.hot-article-item h4 {
+  font-size: 16px;
+  color: #8B5A2B;
+  margin-bottom: 8px;
+  display: inline;
+}
+
+.hot-article-item p {
+  font-size: 13px;
+  color: #6B4F3A;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* ===== 文章详情弹窗 ===== */
+.article-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.article-detail-overlay.show {
+  display: flex;
+}
+
+.article-detail-modal {
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.article-detail-header {
+  padding: 24px 32px;
+  border-bottom: 2px solid rgba(255, 179, 71, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.article-detail-header h3 {
+  font-size: 22px;
+  color: #8B5A2B;
+  margin: 0;
+  flex: 1;
+  padding-right: 16px;
+}
+
+.article-detail-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.article-detail-close:hover {
+  background: rgba(0,0,0,0.05);
+  color: #666;
+}
+
+.article-detail-body {
+  padding: 32px;
+  overflow-y: auto;
+  line-height: 1.8;
+  color: #4A3728;
+}
+
+.article-detail-body h3 {
+  font-size: 20px;
+  color: #8B5A2B;
+  margin: 0 0 16px;
+}
+
+.article-detail-body h4 {
+  font-size: 17px;
+  color: #8B5A2B;
+  margin: 24px 0 12px;
+}
+
+.article-detail-body hr {
+  border: none;
+  border-top: 1px solid rgba(255, 179, 71, 0.2);
+  margin: 20px 0;
+}
+
+.article-detail-body ul, .article-detail-body ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.article-detail-body li {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.article-detail-body strong {
+  color: #FF6B9D;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: linear-gradient(135deg, #8B5A2B, #6B4F3A);
+  color: white;
+  padding: 60px 48px 30px;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #FFB347;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section li {
+  margin-bottom: 12px;
+}
+
+.footer-section a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #FFB347;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== 宠物日记 ===== */
+.diary-section {
+  padding: 80px 48px;
+  background: linear-gradient(180deg, #FFF, #F0F8FF);
+}
+
+.diary-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  justify-content: center;
+}
+
+.diary-tab {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: white;
+  color: #6B4F3A;
+  transition: all 0.3s;
+  border: 2px solid #E8D5C4;
+}
+
+.diary-tab.active {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  border-color: transparent;
+}
+
+.diary-pet-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pet-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 2px solid #E8D5C4;
+  border-radius: 25px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pet-chip.active {
+  border-color: #FFB347;
+  background: #FFF5EB;
+}
+
+.pet-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.pet-chip .emoji {
+  font-size: 20px;
+}
+
+.pet-chip .name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4A3728;
+}
+
+.pet-chip .add-btn {
+  font-size: 18px;
+  color: #FFB347;
+}
+
+.diary-entry-form {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 10px 40px rgba(139, 90, 43, 0.08);
+  margin-bottom: 32px;
+}
+
+.diary-entry-form h3 {
+  font-size: 20px;
+  color: #8B5A2B;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 150px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #6B4F3A;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group select,
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #E8D5C4;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  border-color: #FFB347;
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #E8D5C4;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group textarea:focus {
+  border-color: #FFB347;
+}
+
+.mood-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mood-btn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #E8D5C4;
+  border-radius: 12px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.mood-btn:hover {
+  transform: scale(1.1);
+}
+
+.mood-btn.active {
+  border-color: #FFB347;
+  background: #FFF5EB;
+}
+
+.upload-area {
+  border: 2px dashed #E8D5C4;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.upload-area:hover {
+  border-color: #FFB347;
+  background: #FFF9F5;
+}
+
+.upload-area .icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.submit-diary-btn {
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.submit-diary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+}
+
+/* 日记时间线 */
+.diary-timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.diary-timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #FFB347, #FF6B9D);
+}
+
+.diary-timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+  margin-left: 48px;
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(139, 90, 43, 0.08);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.diary-timeline-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px rgba(255, 107, 157, 0.15);
+}
+
+.diary-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 28px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFB347;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #FFB347;
+}
+
+.diary-timeline-date {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.diary-timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.diary-timeline-mood {
+  font-size: 24px;
+}
+
+.diary-timeline-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #4A3728;
+  flex: 1;
+}
+
+.diary-timeline-content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6B4F3A;
+  margin-bottom: 12px;
+}
+
+.diary-timeline-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  background: #FFF5EB;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  color: #8B5A2B;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.diary-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.diary-modal-overlay.show {
+  display: flex;
+}
+
+.diary-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalIn 0.3s ease-out;
+}
+
+.diary-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.diary-modal-header h3 {
+  font-size: 20px;
+  color: #8B5A2B;
+  margin: 0;
+}
+
+.diary-modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #999;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.diary-modal-close:hover {
+  background: #f0f0f0;
+}
+
+.diary-modal-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4A3728;
+}
+
+.diary-modal-body .detail-field {
+  margin-bottom: 16px;
+}
+
+.diary-modal-body .detail-label {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.diary-modal-body .detail-value {
+  font-size: 15px;
+  color: #4A3728;
+}
+
+.diary-no-entries {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.diary-no-entries .empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* ===== Decorative Paw Prints ===== */
+.paw-prints {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.paw {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.06;
+  animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+/* ===== 登录/注册模态框 ===== */
+.auth-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+}
+.auth-modal-overlay.show { display: flex; }
+
+.auth-modal {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 420px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: authModalIn 0.3s ease;
+  position: relative;
+}
+
+@keyframes authModalIn {
+  from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-modal h3 {
+  font-size: 24px;
+  color: #2D5016;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.auth-modal .subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.auth-modal label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  margin-top: 18px;
+}
+
+.auth-modal input[type="text"],
+.auth-modal input[type="email"],
+.auth-modal input[type="password"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.auth-modal input:focus {
+  outline: none;
+  border-color: #74B9FF;
+  box-shadow: 0 0 0 3px rgba(116,185,255,0.2);
+}
+
+.auth-modal .btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.auth-modal .btn-cancel {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.auth-modal .btn-cancel:hover { background: #f5f5f5; }
+
+.auth-modal .btn-submit {
+  flex: 2;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #74B9FF, #A29BFE);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.auth-modal .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(116,185,255,0.4); }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.auth-switch a {
+  color: #74B9FF;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-switch a:hover { text-decoration: underline; }
+
+.auth-message {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  display: none;
+}
+
+.auth-message.error {
+  background: #FFE5E5;
+  color: #D63031;
+  display: block;
+}
+
+.auth-message.success {
+  background: #E5FFE5;
+  color: #00B894;
+  display: block;
+}
+
+.auth-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.3s;
+}
+
+.auth-close:hover { color: #333; }
+
+.user-info {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info.show { display: flex; }
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #74B9FF, #A29BFE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.btn-logout {
+  padding: 6px 14px;
+  border: 2px solid #FF7675;
+  border-radius: 8px;
+  background: white;
+  color: #FF7675;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover { background: #FF7675; color: white; }
+
+.user-actions { display: flex; gap: 12px; align-items: center; }
+.user-actions .btn { display: inline-block; }
+.user-actions .btn.hide { display: none; }
+/* 弹窗打开时禁止桌面端滚动，移动端保持可滚动 */
+.no-scroll { overflow: hidden; }
+@media (max-width: 768px) {
+  .no-scroll { overflow: auto !important; overflow-x: hidden !important; }
+}
+
+/* ========== 移动端适配 ========== */
+@media (max-width: 768px) {
+  /* 全局 */
+  body { overflow-x: hidden; }
+
+  /* Header */
+  .header { padding: 12px 16px; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 18px; }
+  .logo-icon { width: 36px; height: 36px; font-size: 18px; }
+  .nav-links { display: none; }
+  .user-actions { gap: 8px; }
+  .btn { padding: 8px 16px; font-size: 13px; }
+
+  /* Hero */
+  .hero {
+    flex-direction: column;
+    padding: 40px 16px;
+    gap: 32px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 15px; max-width: 100%; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions .btn { width: 80%; }
+  .hero-illustration { order: 1; }
+  .hero-image-container {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  .hero-pets { font-size: 80px !important; }
+  .floating-element { display: none; }
+
+  /* 各区域通用 padding */
+  .ai-butler-section,
+  .features-section,
+  .encyclopedia-section,
+  .diary-section { padding: 40px 16px !important; }
+
+  .section-header h2 { font-size: 28px; }
+  .section-header p { font-size: 15px; }
+
+  /* 功能卡片 */
+  .features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+  .feature-card { padding: 28px 20px; }
+  .feature-icon { width: 60px; height: 60px; font-size: 30px; }
+
+  /* AI 问答 */
+  .ai-chat-container {
+    flex-direction: column;
+    height: auto !important;
+  }
+  .chat-sidebar {
+    width: 100% !important;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,179,71,0.2);
+    padding: 16px;
+  }
+  .reminder-list { flex-direction: row; overflow-x: auto; }
+  .reminder-item { min-width: 220px; }
+  .chat-header { padding: 16px; }
+  .chat-avatar { width: 40px; height: 40px; font-size: 20px; }
+  .chat-messages { padding: 16px; }
+  .message { max-width: 90%; }
+  .chat-input-area { padding: 12px 16px; }
+
+  /* 宠物百科 */
+  .pet-cards {
+    grid-template-columns: 1fr !important;
+  }
+  .pet-card-image { height: 140px; font-size: 60px; }
+  .encyclopedia-search input { font-size: 14px; padding: 12px 40px 12px 16px; }
+  .encyclopedia-articles,
+  .article-detail-modal { padding: 16px; }
+  .hot-articles-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 宠物日记 */
+  .diary-tabs { flex-wrap: wrap; }
+  .diary-tab { font-size: 13px; padding: 8px 16px; }
+  .diary-pet-selector { gap: 8px; }
+  .pet-chip { padding: 6px 12px; font-size: 13px; }
+  .diary-entry-form { padding: 20px 16px; }
+  .form-row { flex-direction: column; }
+  .mood-selector { gap: 4px; }
+  .mood-btn { width: 32px; height: 32px; font-size: 16px; }
+  .diary-timeline { padding-left: 32px; }
+  .diary-timeline::before { left: 12px; }
+  .diary-timeline-item { margin-left: 0; padding: 16px; }
+  .diary-timeline-item::before { left: -24px; width: 10px; height: 10px; }
+  .diary-calendar .calendar-days,
+  .diary-calendar .calendar-weekdays { gap: 2px; }
+  .diary-calendar .calendar-day { font-size: 11px; }
+  .upload-area { padding: 16px; }
+
+  /* Footer */
+  .footer { padding: 40px 16px 20px; }
+  .footer-content {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+
+  /* 认证弹窗 */
+  .auth-modal-overlay { padding: 16px; }
+  .auth-modal { padding: 24px 20px; width: 100% !important; }
+  .auth-modal h3 { font-size: 20px; }
+
+  /* 文章详情弹窗 */
+  .article-detail-overlay { padding: 8px; }
+  .article-detail-modal { width: 100% !important; max-height: 90vh; }
+  .article-detail-header { padding: 16px 20px; }
+  .article-detail-body { padding: 20px; }
+
+  /* 日记详情弹窗 */
+  .diary-modal { padding: 20px; width: 95% !important; }
+
+  /* 提醒弹窗 */
+  .reminder-modal { padding: 20px; width: 95% !important; max-height: 80vh !important; }
+  .reminder-modal input,
+  .reminder-modal select,
+  .reminder-modal textarea { font-size: 16px; } /* 防止iOS自动缩放 */
+
+  /* 统计视图 */
+  #diaryStatsGrid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== 服务器状态提示条 ===== */
+.server-status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  padding: 14px 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  animation: slideDownBar 0.4s ease-out;
+}
+
+@keyframes slideDownBar {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.server-status-bar.offline {
+  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  color: #E65100;
+  border-bottom: 3px solid #FF9800;
+  display: flex;
+}
+
+.server-status-bar.online {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  color: #2E7D32;
+  border-bottom: 3px solid #4CAF50;
+  display: flex;
+  animation: slideDownBar 0.4s ease-out, fadeOutBar 0.4s ease-in 2.5s forwards;
+}
+
+@keyframes fadeOutBar {
+  to { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+}
+
+.server-status-bar .status-icon { font-size: 22px; }
+.server-status-bar .status-text { flex: 1; text-align: center; }
+.server-status-bar .status-btn {
+  background: #FF9800;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.server-status-bar.online .status-btn {
+  background: #4CAF50;
+}
+.server-status-bar .close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  padding: 0 4px;
+}
+.server-status-bar .close-btn:hover { opacity: 1; }
+
+/* 离线时 body 下移，避免内容被盖住 */
+body.status-bar-show { padding-top: 52px; }
+body.status-bar-show .header { top: 52px; }
+</style>
+</head>
+<body>
+
+<!-- 服务器状态提示条 -->
+<div id="serverStatusBar" class="server-status-bar offline">
+  <span class="status-icon">⚠️</span>
+  <span class="status-text" id="serverStatusText">
+    未检测到服务器，AI 管家功能暂不可用。请双击运行「启动宠物管家网站.bat」启动服务。
+  </span>
+  <button class="status-btn" id="serverRetryBtn">刷新重试</button>
+  <button class="close-btn" onclick="dismissServerBar()">✕</button>
+</div>
+
+<!-- Paw Print Background -->
+<div class="paw-prints">
+  <span class="paw" style="left: 10%; animation-delay: 0s;">🐾</span>
+  <span class="paw" style="left: 25%; animation-delay: 4s;">🐾</span>
+  <span class="paw" style="left: 40%; animation-delay: 8s;">🐾</span>
+  <span class="paw" style="left: 55%; animation-delay: 12s;">🐾</span>
+  <span class="paw" style="left: 70%; animation-delay: 16s;">🐾</span>
+  <span class="paw" style="left: 85%; animation-delay: 2s;">🐾</span>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🐱</div>
+    <span>毛孩子守护站</span>
+  </div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#heroSection">首页</a></li>
+      <li><a href="#encyclopediaSection">宠物百科</a></li>
+      <li><a href="#aiSection">AI管家</a></li>
+      <li><a href="#diarySection">宠物日记</a></li>
+    </ul>
+  </nav>
+  <div class="user-actions">
+    <button class="btn btn-outline" onclick="showLoginModal()">登录</button>
+    <button class="btn btn-primary" onclick="showRegisterModal()">免费注册</button>
+    <div class="user-info" id="userInfo">
+      <div class="user-avatar" id="userAvatar"></div>
+      <span class="user-name" id="userName"></span>
+      <button class="btn-logout" onclick="handleLogout()">退出</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="heroSection">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      AI驱动 · 智能养护
+    </div>
+    <h1>让每一次陪伴<br>都充满爱与呵护</h1>
+    <p>您的专属AI宠物管家，提供科学喂养建议、健康监测提醒、疾病预警咨询，让毛孩子们健康快乐地成长。</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="heroStartBtn" onclick="scrollToAI()">🐾 开始使用</button>
+      <button class="btn btn-outline" id="heroLearnBtn" onclick="scrollToFeatures()">了解更多</button>
+    </div>
+  </div>
+  <div class="hero-illustration">
+    <div class="hero-image-container">
+      <span class="hero-pets">🐕</span>
+      <div class="floating-element">
+        <div class="floating-icon green">💊</div>
+        <div>
+          <strong style="font-size: 14px;">疫苗提醒</strong>
+          <small style="color: #9B8B7A;">明天上午9:00</small>
+        </div>
+      </div>
+      <div class="floating-element">
+        <div class="floating-icon pink">🍖</div>
+        <div>
+          <strong style="font-size: 14px;">喂食时间</strong>
+          <small style="color: #9B8B7A;">还有30分钟</small>
+        </div>
+      </div>
+      <div class="floating-element">
+        <div class="floating-icon blue">🩺</div>
+        <div>
+          <strong style="font-size: 14px;">健康评分</strong>
+          <small style="color: #9B8B7A;">98分 优秀</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Butler Section -->
+<section class="ai-butler-section" id="aiSection">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>🤖 AI智能管家</h2>
+      <p>24小时在线，为您的毛孩子提供专业养护建议</p>
+    </div>
+    <div class="ai-chat-container">
+      <div class="chat-sidebar">
+        <h3>📋 养护提醒 <button class="add-reminder-btn" onclick="showReminderModal()" title="添加提醒">＋</button></h3>
+        <div class="reminder-list" id="reminderList">
+          <!-- JS 动态渲染 -->
+        </div>
+      </div>
+      <div class="chat-main">
+        <div class="chat-header">
+          <div class="chat-avatar">🐱</div>
+          <div class="chat-header-info">
+            <h4>毛孩小管家</h4>
+            <small>在线 · 随时为您服务</small>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot">
+            <div class="message-avatar">🐱</div>
+            <div class="message-bubble">
+              你好呀！我是你的AI宠物管家 🎉<br><br>
+              我可以帮你：<br>
+              • 🍖 制定科学喂养计划<br>
+              • 💊 提醒疫苗接种和驱虫<br>
+              • 🩺 解答健康养生问题<br>
+              • 📚 提供品种养护知识<br><br>
+              请告诉我你的宠物是什么品种吧！
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" class="chat-input" id="chatInput" placeholder="输入你的问题，比如：我的猫最近不爱吃饭怎么办？" onkeypress="if(event.key==='Enter')sendMessage()">
+          <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="featuresSection">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>🌟 六大核心功能</h2>
+      <p>AI 驱动的全方位宠物养护解决方案</p>
+    </div>
+    <div class="features-grid" id="featuresGrid">
+      <!-- JS 动态渲染 -->
+    </div>
+  </div>
+</section>
+
+<!-- Pet Encyclopedia Section -->
+<section class="encyclopedia-section" id="encyclopediaSection">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>📚 宠物百科</h2>
+      <p>全品类宠物精细化养护知识</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="encyclopedia-search">
+      <input type="text" id="encyclopediaSearchInput" placeholder="搜索百科内容，如：猫咪掉毛、狗狗训练..." oninput="searchEncyclopediaArticles(this.value)">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- 宠物分类卡片 -->
+    <div class="pet-cards">
+      <div class="pet-card" data-pet-type="dog" onclick="showPetArticles('dog', this)">
+        <div class="pet-card-image">🐕</div>
+        <div class="pet-card-content">
+          <h4>狗狗养护指南</h4>
+          <p>涵盖不同体型、品种的喂养要点、训练技巧、常见疾病预防。</p>
+          <div class="pet-tags">
+            <span class="pet-tag">金毛</span>
+            <span class="pet-tag">泰迪</span>
+            <span class="pet-tag">柯基</span>
+            <span class="pet-tag">+更多</span>
+          </div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="pet-card" data-pet-type="cat" onclick="showPetArticles('cat', this)">
+        <div class="pet-card-image">🐈</div>
+        <div class="pet-card-content">
+          <h4>猫咪养护指南</h4>
+          <p>猫咪性格分析、饮食禁忌、行为解读、毛色护理全知道。</p>
+          <div class="pet-tags">
+            <span class="pet-tag">英短</span>
+            <span class="pet-tag">布偶</span>
+            <span class="pet-tag">美短</span>
+            <span class="pet-tag">+更多</span>
+          </div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="pet-card" data-pet-type="bird" onclick="showPetArticles('bird', this)">
+        <div class="pet-card-image">🦜</div>
+        <div class="pet-card-content">
+          <h4>鸟类养护指南</h4>
+          <p>鹦鹉营养搭配、羽毛保养、发声训练、笼舍布置专业指导。</p>
+          <div class="pet-tags">
+            <span class="pet-tag">鹦鹉</span>
+            <span class="pet-tag">文鸟</span>
+            <span class="pet-tag">鹩哥</span>
+            <span class="pet-tag">+更多</span>
+          </div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="pet-card" data-pet-type="small" onclick="showPetArticles('small', this)">
+        <div class="pet-card-image">🐹</div>
+        <div class="pet-card-content">
+          <h4>小宠养护指南</h4>
+          <p>仓鼠、兔子、豚鼠、龙猫等小型宠物的精细化护理知识。</p>
+          <div class="pet-tags">
+            <span class="pet-tag">仓鼠</span>
+            <span class="pet-tag">兔子</span>
+            <span class="pet-tag">豚鼠</span>
+            <span class="pet-tag">+更多</span>
+          </div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="pet-card" data-pet-type="fish" onclick="showPetArticles('fish', this)">
+        <div class="pet-card-image">🐠</div>
+        <div class="pet-card-content">
+          <h4>观赏鱼养护指南</h4>
+          <p>水质管理、鱼缸布置、鱼种搭配、疾病预防全套方案。</p>
+          <div class="pet-tags">
+            <span class="pet-tag">金鱼</span>
+            <span class="pet-tag">热带鱼</span>
+            <span class="pet-tag">锦鲤</span>
+            <span class="pet-tag">+更多</span>
+          </div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+      <div class="pet-card" data-pet-type="reptile" onclick="showPetArticles('reptile', this)">
+        <div class="pet-card-image">🦎</div>
+        <div class="pet-card-content">
+          <h4>爬宠养护指南</h4>
+          <p>龟类、蜥蜴、蛇类等爬行动物的温度控制、饮食与环境布置。</p>
+          <div class="pet-tags">
+            <span class="pet-tag">巴西龟</span>
+            <span class="pet-tag">守宫</span>
+            <span class="pet-tag">蛇类</span>
+            <span class="pet-tag">+更多</span>
+          </div>
+        </div>
+        <div class="card-arrow">▼</div>
+      </div>
+    </div>
+
+    <!-- 分类文章列表（动态渲染） -->
+    <div class="encyclopedia-articles" id="encyclopediaArticles" style="display:none;">
+      <div class="articles-header">
+        <h3 id="articlesTitle">狗狗养护文章</h3>
+        <button class="close-articles" onclick="closeArticles()">✕</button>
+      </div>
+      <div class="articles-list" id="articlesList"></div>
+    </div>
+
+    <!-- 搜索结果 -->
+    <div class="encyclopedia-articles" id="searchResults" style="display:none;">
+      <div class="articles-header">
+        <h3 id="searchResultsTitle">搜索结果</h3>
+        <button class="close-articles" onclick="closeSearchResults()">✕</button>
+      </div>
+      <div class="articles-list" id="searchResultsList"></div>
+    </div>
+
+    <!-- 热门百科 -->
+    <div class="hot-articles">
+      <h3 class="hot-title">🔥 热门百科</h3>
+      <div class="hot-articles-list" id="hotArticlesList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pet Diary Section -->
+<section class="diary-section" id="diarySection">
+  <div class="section-container">
+    <div class="section-header">
+      <h2>📔 宠物日记</h2>
+      <p>记录每一刻温暖时光，见证健康成长轨迹</p>
+    </div>
+
+    <!-- 宠物选择 -->
+    <div class="diary-pet-selector" id="diaryPetSelector">
+      <!-- JS 渲染 -->
+    </div>
+
+    <!-- 视图切换 -->
+    <div class="diary-tabs">
+      <button class="diary-tab active" data-view="timeline" onclick="switchDiaryView('timeline')">📋 时间线</button>
+      <button class="diary-tab" data-view="calendar" onclick="switchDiaryView('calendar')">📅 日历</button>
+      <button class="diary-tab" data-view="stats" onclick="switchDiaryView('stats')">📊 统计</button>
+    </div>
+
+    <!-- 新日记入口 -->
+    <div class="diary-entry-form" id="diaryForm">
+      <h3>📝 记录新日记</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>日期</label>
+          <input type="date" id="diaryDate">
+        </div>
+        <div class="form-group">
+          <label>心情</label>
+          <div class="mood-selector" id="moodSelector">
+            <button class="mood-btn active" data-mood="😊" onclick="selectMood(this)">😊</button>
+            <button class="mood-btn" data-mood="😋" onclick="selectMood(this)">😋</button>
+            <button class="mood-btn" data-mood="😴" onclick="selectMood(this)">😴</button>
+            <button class="mood-btn" data-mood="🤒" onclick="selectMood(this)">🤒</button>
+            <button class="mood-btn" data-mood="🎉" onclick="selectMood(this)">🎉</button>
+            <button class="mood-btn" data-mood="😢" onclick="selectMood(this)">😢</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>喂养情况</label>
+          <select id="diaryFeed">
+            <option value="">选择...</option>
+            <option value="吃得很好">🍖 吃得很好</option>
+            <option value="正常进食">🍚 正常进食</option>
+            <option value="吃得较少">🥣 吃得较少</option>
+            <option value="拒食">❌ 拒食</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>排泄情况</label>
+          <select id="diaryPoop">
+            <option value="">选择...</option>
+            <option value="正常">✅ 正常</option>
+            <option value="偏硬">💪 偏硬</option>
+            <option value="偏稀">💧 偏稀</option>
+            <option value="异常">⚠️ 异常</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>活动量</label>
+          <select id="diaryActivity">
+            <option value="">选择...</option>
+            <option value="活跃">🏃 活跃</option>
+            <option value="正常">🚶 正常</option>
+            <option value="较少">😴 较少</option>
+            <option value="不动">🛌 不动</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label>备注</label>
+        <textarea id="diaryNote" placeholder="今天发生了什么有趣的事？比如：第一次玩飞盘、学会了握手、偷偷翻垃圾桶..."></textarea>
+      </div>
+      <div class="upload-area" id="uploadArea" onclick="document.getElementById('photoInput').click()">
+        <div class="icon">📷</div>
+        <div>点击上传照片（开发中）</div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display:none">
+      <div style="margin-top: 20px; text-align: center;">
+        <button class="submit-diary-btn" onclick="saveDiaryEntry()">🐾 发布日记</button>
+      </div>
+    </div>
+
+    <!-- 日历视图 -->
+    <div id="diaryCalendarView" style="display:none;">
+      <div class="diary-calendar">
+        <div class="calendar-header">
+          <h4 id="calendarTitle">2026年6月</h4>
+          <div class="calendar-nav">
+            <button onclick="changeCalendarMonth(-1)">◀</button>
+            <button onclick="changeCalendarMonth(1)">▶</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays">
+          <div class="calendar-weekday">日</div>
+          <div class="calendar-weekday">一</div>
+          <div class="calendar-weekday">二</div>
+          <div class="calendar-weekday">三</div>
+          <div class="calendar-weekday">四</div>
+          <div class="calendar-weekday">五</div>
+          <div class="calendar-weekday">六</div>
+        </div>
+        <div class="calendar-days" id="calendarDays">
+          <!-- JS 渲染 -->
+        </div>
+        <div class="calendar-legend">
+          <span>无记录</span>
+          <div class="legend-gradient">
+            <div class="legend-block" style="background: rgba(255,179,71,0.1);"></div>
+            <div class="legend-block" style="background: rgba(255,179,71,0.3);"></div>
+            <div class="legend-block" style="background: rgba(255,179,71,0.5);"></div>
+            <div class="legend-block" style="background: rgba(255,179,71,0.7);"></div>
+          </div>
+          <span>记录多</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 统计视图 -->
+    <div id="diaryStatsView" style="display:none;">
+      <div class="features-grid" id="diaryStatsGrid">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+
+    <!-- 时间线视图 -->
+    <div class="diary-timeline" id="diaryTimeline">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</section>
+
+<!-- 日记详情弹窗 -->
+<div class="diary-modal-overlay" id="diaryModalOverlay" onclick="if(event.target===this)closeDiaryModal()">
+  <div class="diary-modal">
+    <div class="diary-modal-header">
+      <h3 id="diaryModalTitle">日记详情</h3>
+      <button class="diary-modal-close" onclick="closeDiaryModal()">✕</button>
+    </div>
+    <div class="diary-modal-body" id="diaryModalBody">
+      <!-- JS 渲染 -->
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>🐾 毛孩子守护站</h4>
+      <p style="color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.8;">
+        用AI科技守护每一份毛茸茸的温暖。<br>
+        让科学养护成为习惯。
+      </p>
+    </div>
+    <div class="footer-section">
+      <h4>功能导航</h4>
+      <ul>
+        <li><a href="#">AI智能管家</a></li>
+        <li><a href="#">科学喂养方案</a></li>
+        <li><a href="#">健康提醒服务</a></li>
+        <li><a href="#">宠物百科大全</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>关于我们</h4>
+      <ul>
+        <li><a href="#">团队介绍</a></li>
+        <li><a href="#">合作洽谈</a></li>
+        <li><a href="#">意见反馈</a></li>
+        <li><a href="#">帮助中心</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>联系方式</h4>
+      <ul>
+        <li><a href="#">📧 service@petcare.com</a></li>
+        <li><a href="#">📞 400-888-9999</a></li>
+        <li><a href="#">💬 微信公众号</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 毛孩子守护站 | 用爱与科技守护每一份陪伴
+  </div>
+</footer>
+
+<script>
+// ========== Hero 区域按钮交互 ==========
+function scrollToAI() {
+  const el = document.getElementById('aiSection');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => {
+      const input = document.getElementById('chatInput');
+      if (input) input.focus();
+    }, 800);
+  }
+}
+
+function scrollToFeatures() {
+  const el = document.getElementById('featuresSection');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// ========== 功能特色卡片数据 ==========
+const FEATURES = [
+  {
+    icon: '🍖',
+    iconClass: 'food',
+    title: '科学喂养',
+    summary: '根据品种、年龄、体重定制科学饮食方案',
+    detail: '• 品种专用喂养建议（金毛/柯基/英短/布偶等）\n• 按年龄段分：幼宠/成宠/老年宠\n• 营养成分配比分析（蛋白质/脂肪/碳水）\n• 禁忌食物清单（巧克力/葡萄/百合等）\n• 换粮过渡时间表（7-10天法）',
+    cta: '查看喂养指南',
+    action: 'encyclopedia'
+  },
+  {
+    icon: '💊',
+    iconClass: 'health',
+    title: '健康管家',
+    summary: '智能提醒疫苗、驱虫、体检，记录健康数据',
+    detail: '• 疫苗时间表（首针→加强针→年度加强）\n• 驱虫提醒（体内每3月/体外每月）\n• 高发遗传病预警（按品种定制）\n• 常见症状自查指南\n• 异常时推荐就医时机',
+    cta: '设置健康提醒',
+    action: 'reminders'
+  },
+  {
+    icon: '🌐',
+    iconClass: 'ai',
+    title: 'AI 全网问答',
+    summary: '边问边搜全网，实时获取最新宠物养护知识',
+    detail: '• 接入百度+DuckDuckGo双搜索引擎\n• 自动识别宠物品种和问题类型\n• 本地知识库兜底保障离线可用\n• 支持金毛/猫咪/鹦鹉等多品种\n• 覆盖喂养/健康/疫苗/训练等全场景',
+    cta: '立即提问',
+    action: 'ai-chat'
+  },
+  {
+    icon: '📋',
+    iconClass: 'reminder',
+    title: '养护提醒',
+    summary: '可视化提醒列表，不错过任何重要养护节点',
+    detail: '• 支持喂食/疫苗/驱虫/体检/美容等7种类型\n• 设置日期+具体时间\n• 过期未完成任务高亮警示\n• 完成标记+编辑+删除\n• 数据本地持久化，刷新不丢失',
+    cta: '管理提醒',
+    action: 'reminders'
+  },
+  {
+    icon: '📔',
+    iconClass: 'diary',
+    title: '宠物日记',
+    summary: '记录毛孩子成长点滴，生成专属回忆录',
+    detail: '• 每日喂养/健康/行为记录\n• 照片视频上传（开发中）\n• 成长曲线可视化（体重/身高）\n• 纪念日提醒（生日/到家日）\n• 一键生成分享卡片',
+    cta: '开始记录',
+    action: 'diary'
+  },
+  {
+    icon: '📚',
+    iconClass: 'knowledge',
+    title: '宠物百科',
+    summary: '全品类精细化养护知识，持续更新',
+    detail: '• 狗狗篇：涵盖10+热门品种\n• 猫咪篇：品种特点+行为解读\n• 鸟类篇：鹦鹉/文鸟科学喂养\n• 小宠篇：仓鼠/兔子/龙猫\n• 基于全网权威资料持续更新',
+    cta: '浏览百科',
+    action: 'encyclopedia'
+  }
+];
+
+// 功能卡片图标样式（补充 ai / reminder 两种）
+const FEATURE_ICON_STYLES = `
+.feature-icon.ai        { background: linear-gradient(135deg, #B4F8E5, #74B9FF); }
+.feature-icon.reminder  { background: linear-gradient(135deg, #FFE5B4, #FFB347); }
+.feature-icon.diary     { background: linear-gradient(135deg, #B4E5FF, #74B9FF); }
+.feature-icon.community { background: linear-gradient(135deg, #FFB4D5, #FF6B9D); }
+.feature-icon.knowledge { background: linear-gradient(135deg, #D4F8B4, #88D8B0); }
+`;
+
+function renderFeatures() {
+  const grid = document.getElementById('featuresGrid');
+  if (!grid) return;
+  grid.innerHTML = FEATURES.map((f, i) => `
+    <div class="feature-card" data-index="${i}" onclick="toggleFeature(${i})">
+      <div class="feature-icon ${f.iconClass}">${f.icon}</div>
+      <h3>${f.title}</h3>
+      <p>${f.summary}</p>
+      <div class="feature-detail">${f.detail.replace(/\n/g, '<br>')}</div>
+      <button class="feature-cta" onclick="event.stopPropagation();navigateToFeature('${f.action}')">${f.cta}</button>
+      <div class="expand-hint">点击展开详情 ▾</div>
+    </div>`).join('');
+}
+
+function toggleFeature(index) {
+  const cards = document.querySelectorAll('#featuresGrid .feature-card');
+  const card = cards[index];
+  if (!card) return;
+  if (card.classList.contains('expanded')) {
+    card.classList.remove('expanded');
+  } else {
+    cards.forEach(c => c.classList.remove('expanded'));
+    card.classList.add('expanded');
+  }
+}
+
+function navigateToFeature(action) {
+  // 关闭所有展开的卡片
+  document.querySelectorAll('#featuresGrid .feature-card').forEach(c => c.classList.remove('expanded'));
+  
+  switch(action) {
+    case 'ai-chat':
+      // 滚动到AI问答区域并聚焦输入框
+      const el = document.getElementById('aiSection');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const input = document.getElementById('chatInput');
+          if (input) input.focus();
+        }, 500);
+      }
+      window.location.hash = 'aiSection';
+      break;
+    case 'encyclopedia':
+      window.location.hash = 'encyclopediaSection';
+      break;
+    case 'diary':
+      window.location.hash = 'diarySection';
+      break;
+    case 'reminders':
+      showReminderModal();
+      break;
+  }
+}
+
+// 注入补充图标样式
+(function() {
+  const s = document.createElement('style');
+  s.textContent = FEATURE_ICON_STYLES;
+  document.head.appendChild(s);
+})();
+
+// ========== 基于全网搜索的宠物养护知识库 ==========
+const petKnowledge = {
+  // ---- 金毛犬 ----
+  '金毛': {
+    breed: '金毛寻回犬（Golden Retriever），全球公认最佳伴侣犬之一。性格温顺、智商高、服从性强。寿命约10-12年。',
+    feeding: `🐕 金毛犬科学喂养方案（基于2024-2026年宠营养学研究）：
+
+📊 【喂食量与频率】
+• 幼犬（2-4月）：每日3-4餐，每餐50-80g幼犬粮
+• 幼犬（5-12月）：每日3餐，逐步加量至每餐120-180g
+• 成犬（1-7岁）：每日2餐，总量约600-900g/天（按体重2%-3%计算）
+• 老年犬（7岁+）：每日2餐，适当减量防肥胖
+
+🍖 【营养黄金配比】
+• 蛋白质：22%-26%（优质动物蛋白为主）
+• 脂肪：12%-16%（Omega-3和Omega-6脂肪酸）
+• 碳水化合物：适量粗粮（燕麦、糙米）
+• 必须补充：葡萄糖胺+软骨素（保护髋关节）
+
+✅ 【推荐辅食】
+• 煮鸡胸肉、瘦牛肉、三文鱼（煮熟去刺）
+• 胡萝卜、西兰花、南瓜（蒸熟切碎）
+• 蓝莓、苹果（去核少量）
+
+⚠️ 【喂养禁忌】
+• 巧克力、葡萄、洋葱、大蒜 → 绝对禁止！
+• 高盐高脂人食 → 胰腺炎风险
+• 剧烈运动后立即进食 → 胃扭转风险
+• 调查显示78%金毛存在挑食问题，忌频繁换粮
+
+💡 【“三高”警示】
+高热量（→肥胖）、高脂肪（→胰腺炎）、高盐分（→肾脏负担）`,
+    health: `🏥 金毛犬健康管理重点（基于临床兽医学数据）：
+
+🔴 【高发遗传病】
+• 髋关节发育不良（CHD）：发病率约20%，表现为后肢无力、跛行、不愿爬楼梯。预防：控制体重+补充关节营养素
+• 肘关节发育不良：类似症状，需X光确诊
+
+🟡 【常见后天疾病】
+• 皮肤病/过敏性皮炎：耳部、腋下、腹股沟多发。预防：每周清洁耳朵，保持皮毛干燥
+• 甲状腺功能减退：中年高发，表现为嗜睡、脱毛、体重增加
+• 癌症（血管肉瘤、淋巴瘤）：金毛是犬种中癌症发病率最高的之一，60%的金毛死于癌症
+
+🟢 【常规健康维护】
+• 每年体检1次（含血常规、生化、心脏听诊）
+• 心脏病筛查（尤其6岁以上）
+• 牙齿每周清洁2-3次（防牙结石）
+• 耳朵每周检查+清洁1次
+• 指甲每月修剪1次`,
+    vaccine: `💉 金毛犬疫苗+驱虫时间表：
+
+【疫苗】
+• 6-8周龄：第一针犬瘟热/细小/腺病毒（核心三联）
+• 10-12周龄：第二针核心疫苗
+• 14-16周龄：第三针核心疫苗 + 狂犬疫苗
+• 此后每年加强1针核心疫苗 + 狂犬疫苗
+
+【驱虫】
+• 体外驱虫：每月1次（春夏季节尤为关键）
+• 体内驱虫：
+  - 幼犬（2-6月）：每月1次
+  - 6月以上成犬：每3个月1次
+• 心丝虫预防：每年检测1次，每月预防药`,
+    training: `🎓 金毛犬训练要点：
+• 2-4月龄是黄金训练期（社会化关键窗口）
+• 正向强化法：用零食奖励+口头表扬，切忌打骂
+• 每次训练10-15分钟，每日2次
+• 基础口令：坐下→等待→过来→趴下，依次训练
+• 金毛智商高，通常5-15次重复即可学会新指令
+• 每日运动至少1小时（散步+飞盘/球类游戏）`,
+    default: `关于金毛犬，我可以为你提供以下方面的专业建议 🐕：
+
+📋 科学喂养 | 🏥 疾病预防 | 💉 疫苗驱虫 | 🎓 训练指导
+
+选择以下话题试试：
+  "金毛每天吃多少"  "金毛怎么训练"  "金毛疫苗什么时候打"
+  "金毛髋关节问题"  "金毛皮肤病怎么预防"
+
+根据中国宠物营养协会调查，78%的金毛存在挑食问题，65%的犬主有喂养误区。让我帮你避开这些坑！`
+  },
+
+  // ---- 猫咪 ----
+  '猫': {
+    breed: '家猫（Felis catus），肉食性动物。平均寿命12-18年。需要高蛋白低碳水饮食。',
+    feeding: `🐱 猫咪科学喂养方案（基于2025-2026年权威宠医建议）：
+
+📊 【喂食量与频率】
+• 幼猫（2-6月）：每日3-4餐，自由采食为主
+• 幼猫（6-12月）：每日3餐
+• 成猫（1-7岁）：每日2餐（早晚各一次）
+• 老年猫（7岁+）：每日2-3餐，小份多次
+
+🍖 【猫粮选择要点】
+• 粗蛋白≥30%（越高越好，猫是纯肉食动物）
+• 动物蛋白来源优先（鸡肉、鱼肉、牛肉）
+• 低碳水化合物（<10%为佳）
+• 添加牛磺酸（猫必需氨基酸！缺乏会导致失明、心脏病）
+
+✅ 【安全辅食（不超过总量10%）】
+• 煮鸡胸肉、三文鱼、虾仁
+• 少量南瓜泥（助消化）
+
+⚠️ 【绝对禁忌（致死风险！）】
+• 巧克力、洋葱、大蒜、韭菜
+• 葡萄、葡萄干 → 急性肾衰竭
+• 百合花（所有部位）→ 剧毒！
+• 生牛奶 → 乳糖不耐受，引发腹泻
+• 酒精、咖啡因、木糖醇
+
+🔄 【换粮方法】
+• 必须7-10天逐步过渡：第1-3天旧粮75%+新粮25% → 逐步增加新粮比例
+• 防止肠胃应激和拒食`,
+    health: `🏥 猫咪常见疾病与预防（基于临床兽医数据）：
+
+🔴 【头号杀手：泌尿系统疾病】
+• 约10%的宠物猫会患泌尿系统疾病
+• 包括：尿路感染、膀胱结石、尿道梗阻（公猫尤其危险）
+• 症状：频繁进出猫砂盆、排尿困难、血尿、舔尿道口
+• 预防：充足饮水+湿粮搭配+控制体重+减少应激
+
+🔴 【慢性肾脏病（CKD）】
+• 老年猫高发（7岁以上约30%患病率）
+• 症状：多饮多尿、食欲下降、体重减轻、口臭
+• 预防：定期血检+充足饮水+优质蛋白
+
+🟡 【猫瘟（泛白细胞减少症）】
+• 高传染性、高致死率（幼猫致死率可达90%）
+• 预防：按时接种猫三联疫苗
+
+🟢 【日常护理】
+• 每年体检1次（7岁以上每半年1次）
+• 观察排便排尿情况（每天至少铲屎1次）
+• 注意口腔健康（牙结石是猫咪最常见问题之一）
+• 猫咪是隐藏疼痛的高手，发现异常及时就医`,
+    vaccine: `💉 猫咪疫苗+驱虫完整时间表：
+
+【核心疫苗：猫三联（预防猫瘟+猫杯状病毒+猫疱疹病毒）】
+• 8-9周龄：第一针猫三联
+• 12-13周龄：第二针猫三联
+• 16周龄：第三针猫三联 + 狂犬疫苗
+• 此后每年加强1针猫三联 + 狂犬疫苗
+
+【驱虫时间表】
+• 体外驱虫：每月1次（跳蚤、蜱虫、耳螨）
+• 体内驱虫：
+  - 幼猫（4周龄起）：每月1次，直到6月龄
+  - 6月以上成猫：每3个月1次
+• ⚠️ 驱虫和疫苗至少间隔1周，不可同时进行
+
+【特别提醒】
+• 幼宠2周龄即可开始体外驱虫
+• 先驱虫后疫苗（寄生虫会削弱疫苗效果）
+• 每年体检时做粪便检查确认驱虫效果`,
+    default: `关于猫咪，我可以为你提供以下专业建议 🐱：
+
+📋 科学喂养 | 🏥 疾病预防 | 💉 疫苗驱虫 | 🧹 日常护理
+
+选择以下话题试试：
+  "猫每天吃多少"  "猫咪泌尿问题"  "猫咪疫苗怎么打"
+  "猫不能吃什么"  "猫咪换粮方法"  "猫咪多久驱虫一次"
+
+猫咪是隐藏疼痛的高手，很多疾病发现时已是晚期。让我帮你做好预防！`
+  },
+
+  // ---- 鹦鹉 ----
+  '鹦鹉': {
+    breed: '鹦鹉（Psittaciformes），高智商鸟类。寿命因品种差异很大（虎皮鹦鹉5-10年，金刚鹦鹉可达80年）。是第三种最常见的宠物。',
+    feeding: `🦜 鹦鹉科学喂养方案（基于2024-2026年鸟类兽医共识）：
+
+📊 【主食搭配】
+• 推荐比例：滋养丸50% + 种子粮40% + 新鲜蔬果10%
+• 种子粮的优点：符合天然饮食习性，鹦鹉爱吃
+• 种子粮的缺点：容易挑食，可能营养不均衡（选混合种子粮+花草籽）
+• 滋养丸的优点：营养全面均衡，含所有必需维生素矿物质
+• 滋养丸的缺点：适口性较差，换粮期可能拒食
+
+✅ 【安全蔬果（每日提供）】
+• 胡萝卜、西兰花、菠菜、羽衣甘蓝
+• 苹果（去核）、蓝莓、草莓、芒果
+• 玉米、豌豆、南瓜
+
+🦑 【必需补充】
+• 墨鱼骨：核心钙源，全年悬挂在笼中
+• 保健砂：帮助消化+补充微量元素（需暴晒消毒）
+• 缺钙症状：骨骼脆弱、羽毛暗淡、蛋壳质量差
+
+⚠️ 【绝对禁忌（致死风险！）】
+• 牛油果（所有部位）→ 剧毒！
+• 巧克力、咖啡因 → 心脏毒性
+• 洋葱、大蒜 → 溶血性贫血
+• 酒精、高盐食物
+• 苹果籽、樱桃核 → 含氰化物`,
+    health: `🏥 鹦鹉常见疾病与防治（基于兽医临床实践）：
+
+🔴 【呼吸道疾病（最常见）】
+• 感冒：打喷嚏、流鼻涕、呼吸有杂音
+• 鹦鹉热（衣原体感染）：精神萎靡、厌食、呼吸急促、发热
+• 处理：移至温暖安静环境，避免吹风；饮水中加维生素C；鹦鹉热需兽医指导抗生素
+
+🟡 【消化道疾病】
+• 拉稀：粪便不成形、水分多 → 停食半天，喂易消化食物，保证清洁饮水
+• 嗉囊炎：嗉囊肿大硬实、呕吐、精神差 → 轻轻按摩嗉囊助排出积食，严重需就医
+• 便秘：排便困难、下腹肿胀 → 滴注蓖麻油，停喂种子粮多喂青菜
+
+🟡 【营养缺乏症（极为常见）】
+• 维生素A缺乏：眼睛/呼吸道问题、羽毛暗淡 → 补胡萝卜等富维A食物
+• 缺钙：骨骼脆弱、繁殖期蛋壳质量差 → 墨鱼骨+贝壳粉+骨粉
+
+🟢 【寄生虫】
+• 体外（羽虱）：羽毛杂乱脱落、频繁啄羽 → 鸟类专用除虱喷雾
+• 体内：消瘦、粪便异常 → 兽医指导下使用驱虫药
+
+💡 【日常护理】
+• 笼舍每周彻底清洁+消毒1次
+• 保证适当日照（维生素D合成需要UVB）
+• 换羽期增加蛋白质+钙质摄入
+• 羽毛状态是鹦鹉健康最重要的晴雨表`,
+    vaccine: `🦜 鹦鹉疫苗接种与健康管理：
+
+⚠️ 鹦鹉目前没有标准的常规疫苗（不同于猫狗）。核心在于：
+
+【预防胜过治疗】
+• 新鸟到家隔离观察14天
+• 保持笼舍通风+清洁（每周彻底消毒）
+• 营养均衡是最好疫苗
+• 避免温湿度剧烈变化
+
+【定期检查】
+• 每年体检1次（有条件可做血液+粪便检查）
+• 观察精神状态、食欲、粪便形态（每天）
+• 体重监测（每月称重，体重骤降是疾病信号）
+
+【驱虫】
+• 体外驱虫：发现羽虱时使用鸟类专用除虱喷雾
+• 体内驱虫：粪便检查确认后，兽医指导下用药
+• 保健砂+墨鱼骨常年供应`,
+    default: `关于鹦鹉，我可以为你提供以下专业建议 🦜：
+
+📋 科学喂养 | 🏥 疾病防治 | 🦑 补钙护理 | 🌿 日常管理
+
+选择以下话题试试：
+  "鹦鹉吃什么"  "鹦鹉怎么补钙"  "鹦鹉拉稀怎么办"
+  "鹦鹉感冒了"  "种子粮还是滋养丸"  "鹦鹉不能吃什么"
+
+鹦鹉是第三种最常见的宠物，但也是最容易被"养错"的动物之一。让我帮你科学养护！`
+  },
+
+  // ---- 通用（犬类） ----
+  '狗': {
+    feeding: '狗狗喂养基本原则：\n• 按体重2%-3%计算每日食量\n• 选择对应年龄段狗粮（幼犬/成犬/老年犬）\n• 定时定量，忌随意投喂\n• 保证充足清洁饮水\n• 零食不超过总热量10%\n\n你养的是什么品种的狗狗？告诉我品种我可以给出更具体的建议！',
+    health: '狗狗健康通用建议：\n• 每年体检+疫苗接种不可少\n• 体内驱虫每3个月，体外驱虫每月\n• 注意口腔卫生（牙结石问题普遍）\n• 控制体重（肥胖是百病之源）\n\n不同品种有不同的遗传病风险，告诉我你狗狗的品种，我能给出针对性建议。',
+    default: '关于养狗，我有丰富的知识！告诉我你养的是什么品种（比如金毛、泰迪、柯基等），我可以给出针对性的养护建议 🐕'
+  },
+
+  // ---- 通用默认 ----
+  'default': {
+    feeding: `📋 宠物科学喂养通用原则：
+
+• 了解品种特性+年龄阶段 → 选择对应主食
+• 幼年：高蛋白高能量，少食多餐
+• 成年：营养均衡，定时定量
+• 老年：控制热量，补充关节营养素
+• 保证充足清洁饮水（缺水是常见问题）
+• 零食不超过每日总热量10%
+• 换粮要7-10天逐步过渡
+• ⚠️ 人食≠宠物食品（盐分、调味料对宠物有害）
+
+请告诉我你养的是什么宠物？狗、猫、鹦鹉、兔子……我都能给具体建议！`,
+    health: `🏥 宠物健康通用原则：
+
+• 预防重于治疗：按时疫苗+定期驱虫
+• 每年至少体检1次（7岁以上每半年1次）
+• 三观察：食欲、精神、粪便（健康晴雨表）
+• 口腔护理：牙结石是宠物最普遍问题
+• 体重管理：肥胖诱发关节炎、糖尿病、心脏病
+• 发现异常48小时内就医（宠物病情发展快）
+
+请告诉我你宠物的品种，我可以提醒你该品种的高发遗传病。`,
+    vaccine: `💉 宠物疫苗通用原则：
+
+【核心疫苗（必须打）】
+• 犬：犬瘟热+细小病毒+腺病毒+狂犬
+• 猫：猫瘟+猫杯状病毒+猫疱疹病毒+狂犬
+
+【接种时间】
+• 首次免疫：6-8周龄开始，每3-4周一针，共3针
+• 此后每年加强1针
+
+【驱虫时间】
+• 幼宠每月驱虫直到6月龄
+• 成宠体内驱虫每3个月，体外驱虫每月
+• ⚠️ 先驱虫后疫苗，间隔至少1周`,
+    training: `🎓 宠物训练通用原则：
+• 正向强化：奖励正确行为，忽视错误行为
+• 不打骂：惩罚只会让宠物害怕你
+• 一致性：全家使用相同口令和规则
+• 耐心：每个宠物学习速度不同
+• 短时高频：每次10-15分钟，每天多次`,
+    default: `你好！我是毛孩小管家，基于全网宠物养护知识为你服务 🐾
+
+我可以帮你：
+  🍖 科学喂养 | 🏥 疾病预防 | 💉 疫苗驱虫
+  🎓 行为训练 | 🧹 日常护理 | 🆘 紧急处理
+
+请先告诉我你养的是什么宠物和品种？比如：
+  "我养了只金毛"  "我家有只英短猫"  "我养虎皮鹦鹉"
+  
+这样我可以给你更精准的建议！`
+  }
+};
+
+// ========== 智能回复引擎 ==========
+function getPetType(text) {
+  const t = text.toLowerCase();
+  if (/金毛/.test(t)) return '金毛';
+  if (/泰迪|贵宾/.test(t)) return '狗';
+  if (/柯基/.test(t)) return '狗';
+  if (/哈士奇|二哈|雪橇/.test(t)) return '狗';
+  if (/拉布拉多/.test(t)) return '狗';
+  if (/狗|犬/.test(t)) return '狗';
+  if (/猫|咪|英短|美短|布偶|暹罗|橘猫|狸花/.test(t)) return '猫';
+  if (/鹦鹉|虎皮|玄凤|牡丹|金刚|鸟/.test(t)) return '鹦鹉';
+  if (/兔子|兔/.test(t)) return 'default';
+  if (/仓鼠|鼠/.test(t)) return 'default';
+  return 'default';
+}
+
+function getReply(message) {
+  const pet = getPetType(message);
+  const knowledge = petKnowledge[pet] || petKnowledge['default'];
+
+  // 精细问题分类
+  const q = message;
+
+  // 打招呼
+  if (/你好|嗨|hello|hi|在吗/.test(q)) {
+    return knowledge.default;
+  }
+
+  // 喂养相关
+  if (/吃|喂|食|粮|营养|食物|伙食|餐|罐头|干粮|湿粮/.test(q)) {
+    if (/不能吃|禁忌|不能喂|有毒|忌/.test(q)) return (knowledge.feeding || '').split('⚠️')[1] || knowledge.feeding;
+    if (/换粮|过渡/.test(q)) return (knowledge.feeding || '').includes('换粮') ? knowledge.feeding : `换粮核心原则：\n• 必须7-10天逐步过渡\n• 第1-3天：旧粮75%+新粮25%\n• 第4-6天：各50%\n• 第7-9天：旧粮25%+新粮75%\n• 第10天起：全部新粮\n防止肠胃应激反应！`;
+    return knowledge.feeding || knowledge.default;
+  }
+
+  // 健康疾病
+  if (/病|健康|生病|不舒服|症状|异常|疼|痛/.test(q)) return knowledge.health || knowledge.default;
+
+  // 疫苗
+  if (/疫苗|打针|免疫|接种/.test(q)) {
+    return knowledge.vaccine || `💉 核心疫苗原则：\n• 首次免疫：6-8周龄开始，每3-4周一针，共3针\n• 此后每年加强1针\n• 狂犬疫苗为法律要求（犬猫）\n• 先驱虫后疫苗，至少间隔1周`;
+  }
+
+  // 驱虫
+  if (/驱虫|寄生虫|跳蚤|蜱虫|耳螨/.test(q)) {
+    return knowledge.vaccine ? knowledge.vaccine.split('【驱虫')[1] ? '【驱虫' + knowledge.vaccine.split('【驱虫')[1] : knowledge.vaccine : `驱虫时间表：\n• 幼宠：2周龄起体外驱虫，4周龄起体内驱虫，每月1次直到6月龄\n• 成宠：体内每3个月，体外每月\n• 先驱虫后疫苗，间隔1周以上`;
+  }
+
+  // 训练行为
+  if (/训练|教|不听话|乱叫|乱尿|咬人|拆家|口令/.test(q)) {
+    return knowledge.training || knowledge.default;
+  }
+
+  // 补钙
+  if (/钙|骨骼|关节/.test(q)) {
+    if (pet === '金毛') return `🦴 金毛关节保护：\n• 金毛是髋关节发育不良高发品种（约20%发病率）\n• 从幼年期开始补充葡萄糖胺+软骨素\n• 控制体重至关重要（超重直接加速关节磨损）\n• 避免幼犬期过度运动（特别是不停上下楼梯）\n• 有疼痛、跛行、不愿意爬楼梯等症状立即就医`;
+    if (pet === '鹦鹉') return `🦑 鹦鹉补钙指南：\n• 墨鱼骨：核心钙源，全年悬挂笼中让鹦鹉自由啄食\n• 保健砂：含丰富矿物质+微量元素（使用前暴晒消毒）\n• 贝壳粉/骨粉：可拌入保健砂中\n• 充足日光浴：促进维生素D合成帮助钙吸收\n• 缺钙症状：骨骼脆弱、羽毛暗淡、蛋壳薄软`;
+    return `🦴 宠物补钙要点：\n• 幼年期+老年期是补钙关键期\n• 大型犬需额外关注关节营养（葡萄糖胺+软骨素）\n• 钙磷比例要平衡（理想为1.2:1到1.4:1）\n• 过量补钙同样有害\n• 具体用量请咨询兽医`;
+  }
+
+  // 绝育
+  if (/绝育|节育|去势|割/.test(q)) {
+    return `🏥 宠物绝育须知：\n• 推荐时间：猫狗一般6-8月龄（第一次发情前）\n• 好处：预防生殖系统疾病、减少行为问题、延长寿命\n• 术前检查：血常规+生化，确保麻醉安全\n• 术后护理：戴伊丽莎白圈7-10天，限制运动\n• 具体最佳时机请咨询兽医`;
+  }
+
+  // 再见
+  if (/再见|拜拜|bye/.test(q)) return '再见啦！记得按时给毛孩子喂食、换水、铲屎哦～有养护问题随时找我 🐾';
+
+  return knowledge.default;
+}
+
+// ========== API 联网搜索 + 本地兜底 ==========
+const API_URL = '/api/ask';
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const messages = document.getElementById('chatMessages');
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  // 添加用户消息
+  const userMsg = document.createElement('div');
+  userMsg.className = 'message user';
+  userMsg.innerHTML = `
+    <div class="message-avatar">😊</div>
+    <div class="message-bubble">${text}</div>
+  `;
+  messages.appendChild(userMsg);
+  input.value = '';
+
+  // 显示"正在全网搜索..."动画
+  const thinkingMsg = document.createElement('div');
+  thinkingMsg.className = 'message bot';
+  thinkingMsg.id = 'thinking';
+  thinkingMsg.innerHTML = `
+    <div class="message-avatar">🔍</div>
+    <div class="message-bubble">
+      <span class="typing">正在全网搜索宠物养护知识</span><span class="dots">...</span>
+    </div>
+  `;
+  messages.appendChild(thinkingMsg);
+  messages.scrollTop = messages.scrollHeight;
+
+  let reply = '';
+  let source = '';
+
+  // 每次都尝试调用后端 API，不设永久禁用标志
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+
+    const resp = await fetch(API_URL, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: text }),
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+
+    if (resp.ok) {
+      const data = await resp.json();
+      reply = data.answer;
+      source = data.source;
+    } else {
+      throw new Error('API 返回错误');
+    }
+  } catch (err) {
+    // 显示具体错误信息，方便排查
+    const errMsg = err.name === 'AbortError' ? '请求超时(12s)' : err.message;
+    console.error('[DEBUG] API调用失败:', errMsg, '| URL:', API_URL);
+    reply = getReply(text) + '\n\n⚠️ 调试信息：' + errMsg;
+    source = 'local_kb';
+  }
+
+  // 移除思考动画
+  const thinking = document.getElementById('thinking');
+  if (thinking) thinking.remove();
+
+  // 构造回复气泡
+  const sourceTag = source === 'web_search'
+    ? '<div style="font-size:11px;color:#88B04B;margin-top:8px;display:flex;align-items:center;gap:4px">🌐 全网实时搜索结果</div>'
+    : '<div style="font-size:11px;color:#999;margin-top:8px;">📚 本地知识库回答（联网搜索暂不可用）</div>';
+
+  const botMsg = document.createElement('div');
+  botMsg.className = 'message bot';
+  botMsg.innerHTML = `
+    <div class="message-avatar">${source === 'web_search' ? '🌐' : '🐱'}</div>
+    <div class="message-bubble">${reply.replace(/\n/g, '<br>')}${sourceTag}</div>
+  `;
+  messages.appendChild(botMsg);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// ========== 养护提醒管理 ==========
+const REMINDER_KEY = 'petcare_reminders';
+
+function loadReminders() {
+  try {
+    return JSON.parse(localStorage.getItem(REMINDER_KEY)) || [];
+  } catch { return []; }
+}
+function saveReminders(list) {
+  localStorage.setItem(REMINDER_KEY, JSON.stringify(list));
+}
+
+function renderReminders() {
+  const list = loadReminders();
+  const container = document.getElementById('reminderList');
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:24px 0;color:#bba;"">暂无提醒<br><small>点击上方 ＋ 添加</small></div>';
+    return;
+  }
+
+  // 按日期排序，未完成的在前
+  list.sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    return (a.date + (a.time||'')) > (b.date + (b.time||'')) ? 1 : -1;
+  });
+
+  container.innerHTML = list.map(r => {
+    const isOverdue = r.date && !r.done && new Date(r.date) < new Date(new Date().toDateString());
+    const iconBg = r.done ? '#E8E8E8' : (r.type === '🍖' ? '#FFE5B4' : r.type === '💉' ? '#B4F8E5' : r.type === '🐾' ? '#FFB4D5' : r.type === '🩺' ? '#B4E5FF' : '#FFF0D5');
+    const dateStr = r.date ? formatDate(r.date) + (r.time ? ' ' + r.time : '') : '未设置日期';
+    return `
+      <div class="reminder-item ${r.done?'done':''}" data-id="${r.id}" style="${isOverdue ? 'border-left:3px solid #FF6B9D;' : ''}">
+        <div class="reminder-icon" style="background:${iconBg}"><span class="type-icon">${r.type||'📋'}</span></div>
+        <div class="reminder-info">
+          <strong>${escHtml(r.title)}</strong>
+          <small style="${isOverdue ? 'color:#FF6B9D;font-weight:600;' : ''}">${dateStr}${isOverdue ? ' ⚠️已过期' : ''}</small>
+          ${r.note ? `<small style="color:#aaa;display:block;margin-top:2px;">${escHtml(r.note)}</small>` : ''}
+        </div>
+        <div class="reminder-actions">
+          ${r.done ? '' : `<button onclick="completeReminder('${r.id}')" title="标记完成">✅</button>`}
+          <button onclick="editReminder('${r.id}')" title="编辑">✏️</button>
+          <button onclick="deleteReminder('${r.id}')" title="删除">🗑️</button>
+        </div>
+        ${r.done ? '' : '<div class="reminder-badge">!</div>'}
+      </div>`;
+  }).join('');
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const today = new Date(new Date().toDateString());
+  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate()+1);
+  const diff = Math.ceil((d - today) / 86400000);
+  if (diff === 0) return '今天';
+  if (diff === 1) return '明天';
+  if (diff === -1) return '昨天';
+  if (diff > 0 && diff <= 7) return `${diff}天后`;
+  if (diff < 0 && diff >= -7) return `${Math.abs(diff)}天前`;
+  return dateStr;
+}
+
+function escHtml(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// --- 模态框操作 ---
+function showReminderModal(editId) {
+  const overlay = document.getElementById('reminderModal');
+  overlay.classList.add('show');
+  document.getElementById('reminderEditId').value = editId || '';
+  if (editId) {
+    const r = loadReminders().find(x => x.id === editId);
+    if (r) {
+      document.getElementById('reminderModalTitle').textContent = '✏️ 编辑提醒';
+      document.getElementById('reminderType').value = r.type || '📋';
+      document.getElementById('reminderTitle').value = r.title || '';
+      document.getElementById('reminderDate').value = r.date || '';
+      document.getElementById('reminderTime').value = r.time || '09:00';
+      document.getElementById('reminderNote').value = r.note || '';
+    }
+  } else {
+    document.getElementById('reminderModalTitle').textContent = '📋 添加养护提醒';
+    document.getElementById('reminderType').value = '🍖';
+    document.getElementById('reminderTitle').value = '';
+    document.getElementById('reminderDate').value = '';
+    document.getElementById('reminderTime').value = '09:00';
+    document.getElementById('reminderNote').value = '';
+  }
+}
+
+function closeReminderModal() {
+  document.getElementById('reminderModal').classList.remove('show');
+}
+
+function saveReminder() {
+  const editId = document.getElementById('reminderEditId').value;
+  const reminder = {
+    id: editId || Date.now().toString(36),
+    type: document.getElementById('reminderType').value,
+    title: document.getElementById('reminderTitle').value.trim(),
+    date: document.getElementById('reminderDate').value,
+    time: document.getElementById('reminderTime').value,
+    note: document.getElementById('reminderNote').value.trim(),
+    done: false,
+    created: new Date().toISOString()
+  };
+  if (!reminder.title) { alert('请填写提醒标题'); return; }
+  const list = loadReminders();
+  if (editId) {
+    const idx = list.findIndex(x => x.id === editId);
+    if (idx >= 0) { list[idx] = { ...list[idx], ...reminder, id: editId, done: list[idx].done }; }
+  } else {
+    list.push(reminder);
+  }
+  saveReminders(list);
+  closeReminderModal();
+  renderReminders();
+}
+
+function completeReminder(id) {
+  const list = loadReminders();
+  const r = list.find(x => x.id === id);
+  if (r) { r.done = true; r.doneAt = new Date().toISOString(); }
+  saveReminders(list);
+  renderReminders();
+}
+
+function editReminder(id) { showReminderModal(id); }
+
+function deleteReminder(id) {
+  if (!confirm('确定删除这条提醒？')) return;
+  saveReminders(loadReminders().filter(x => x.id !== id));
+  renderReminders();
+}
+
+// 点击遮罩关闭（模态框 DOM 在 script 之后，需防御性检查）
+(function() {
+  var modal = document.getElementById('reminderModal');
+  if (modal) {
+    modal.addEventListener('click', function(e) {
+      if (e.target === this) closeReminderModal();
+    });
+  }
+})();
+
+// ========== 宠物百科文章数据 ==========
+const PET_ARTICLES = {
+  dog: [
+    { id:'d1', title:'金毛犬科学喂养指南', summary:'涵盖幼犬到老年犬的全阶段喂养方案，包括喂食量、营养配比、禁忌食物等。', tags:['金毛','喂养'], date:'2024-03-15' },
+    { id:'d2', title:'狗狗训练基础：坐下、握手、定点排便', summary:'正向训练法详解，用奖励代替惩罚，让狗狗快乐学习。', tags:['训练','行为'], date:'2024-04-20' },
+    { id:'d3', title:'犬类常见皮肤病识别与预防', summary:'过敏性皮炎、真菌感染、螨虫等常见皮肤问题早知道。', tags:['健康','皮肤病'], date:'2024-05-10' },
+    { id:'d4', title:'泰迪（贵宾犬）美容护理指南', summary:'修剪造型、毛发护理、指甲修剪、耳朵清洁全攻略。', tags:['泰迪','美容'], date:'2024-06-01' },
+    { id:'d5', title:'柯基犬健康管理要点', summary:'腰椎保护、体重控制、髋关节发育等柯基特有健康问题。', tags:['柯基','健康'], date:'2024-06-15' },
+    { id:'d6', title:'狗狗换季护理注意事项', summary:'春夏防中暑、秋冬防寒保暖，换季期间饮食与运动调整。', tags:['护理','季节'], date:'2024-07-01' }
+  ],
+  cat: [
+    { id:'c1', title:'猫咪掉毛严重怎么办？', summary:'分析猫咪掉毛的季节性、病理性原因，提供饮食调理和日常护理方案。', tags:['猫咪','掉毛'], date:'2024-03-18' },
+    { id:'c2', title:'猫砂盆选择与使用全攻略', summary:'不同类型的猫砂盆优缺点对比，如何训练猫咪使用猫砂盆。', tags:['猫咪','猫砂'], date:'2024-04-25' },
+    { id:'c3', title:'猫咪呕吐原因大解析', summary:'毛球、食物过敏、胰腺炎等导致呕吐的区别，何时需要就医。', tags:['健康','呕吐'], date:'2024-05-30' },
+    { id:'c4', title:'英短蓝猫养护指南', summary:'体型特点、易胖体质管理、蓝毛养护、遗传性疾病预防。', tags:['英短','喂养'], date:'2024-06-05' },
+    { id:'c5', title:'猫咪行为语言解读', summary:'摇尾巴、呼噜声、耳朵姿态等行为背后的含义。', tags:['行为','科普'], date:'2024-06-20' },
+    { id:'c6', title:'室内养猫的环境布置', summary:'猫爬架、抓板、游戏区、窗户防护等全方位居家环境改造。', tags:['环境','养猫'], date:'2024-07-10' }
+  ],
+  bird: [
+    { id:'b1', title:'鹦鹉日常饮食营养搭配', summary:'种子粮 vs 滋养丸，新鲜蔬果搭配，避免饮食单一导致营养不良。', tags:['鹦鹉','饮食'], date:'2024-03-22' },
+    { id:'b2', title:'鸟类羽毛保养与换羽期护理', summary:'正常换羽 vs 异常掉羽，如何帮助鸟儿顺利度过换羽期。', tags:['鸟类','羽毛'], date:'2024-04-28' },
+    { id:'b3', title:'鹦鹉说话训练技巧', summary:'最佳训练年龄、环境选择、奖励机制，让鹦鹉早日开口。', tags:['鹦鹉','训练'], date:'2024-05-15' },
+    { id:'b4', title:'虎皮鹦鹉繁殖与育雏指南', summary:'配对技巧、孵化环境、雏鸟喂养、离乳期管理。', tags:['虎皮','繁殖'], date:'2024-06-08' },
+    { id:'b5', title:'鸟类常见疾病识别', summary:'呼吸异常、羽毛蓬松、食欲变化等早期症状识别。', tags:['健康','疾病'], date:'2024-06-22' },
+    { id:'b6', title:'鹦鹉笼舍布置与环境丰容', summary:'栖木选择、玩具更换、觅食游戏，让笼中鸟也能快乐生活。', tags:['环境','行为'], date:'2024-07-15' }
+  ],
+  small: [
+    { id:'s1', title:'仓鼠饲养环境布置指南', summary:'笼子大小、垫料选择、跑轮、水壶等必需品清单。', tags:['仓鼠','环境'], date:'2024-03-25' },
+    { id:'s2', title:'兔子健康信号识别', summary:'便便形状、食欲、活动量等日常观察要点，早发现健康问题。', tags:['兔子','健康'], date:'2024-04-18' },
+    { id:'s3', title:'豚鼠维生素C补充指南', summary:'豚鼠无法自身合成维生素C，如何通过饮食补充，缺乏症状识别。', tags:['豚鼠','营养'], date:'2024-05-22' },
+    { id:'s4', title:'龙猫洗澡与毛护理', summary:'火山灰浴方法、频率控制、高温脱水预防。', tags:['龙猫','护理'], date:'2024-06-10' },
+    { id:'s5', title:'小宠冬季保暖指南', summary:'仓鼠、兔子、豚鼠等不同小宠的适宜温度和保暖措施。', tags:['护理','季节'], date:'2024-06-25' },
+    { id:'s6', title:'仓鼠品种区分与选择', summary:'叙利亚仓鼠、三线仓鼠、坎贝尔仓鼠的区别与性格分析。', tags:['仓鼠','品种'], date:'2024-07-20' }
+  ],
+  fish: [
+    { id:'f1', title:'新手养鱼：鱼缸水质管理基础', summary:'氨氮、亚硝酸盐、硝酸盐的关系，换水频率和水质测试方法。', tags:['观赏鱼','水质'], date:'2024-03-28' },
+    { id:'f2', title:'热带鱼混养指南', summary:'哪些鱼可以混养，哪些鱼会打架，打造和谐鱼缸生态。', tags:['热带鱼','混养'], date:'2024-04-30' },
+    { id:'f3', title:'金鱼常见病与防治', summary:'白点病、烂尾病、白云病的识别和治疗方案。', tags:['金鱼','疾病'], date:'2024-05-25' },
+    { id:'f4', title:'鱼缸过滤系统选择与维护', summary:'上滤、底滤、外置过滤桶优缺点对比，滤材搭配原理。', tags:['设备','过滤'], date:'2024-06-12' },
+    { id:'f5', title:'水草缸入门指南', summary:'水草种植基础、光照需求、CO2系统、鱼类搭配。', tags:['水草','入门'], date:'2024-06-28' },
+    { id:'f6', title:'锦鲤鱼病防治全攻略', summary:'水霉病、赤斑病、寄生虫病的识别与治疗。', tags:['锦鲤','疾病'], date:'2024-07-18' }
+  ],
+  reptile: [
+    { id:'r1', title:'巴西龟饲养全攻略', summary:'水温控制、晒背习惯、冬眠管理，新手养龟必看。', tags:['巴西龟','饲养'], date:'2024-03-20' },
+    { id:'r2', title:'守宫（壁虎）饲养环境布置', summary:'温度梯度、湿度控制、躲避穴设置，还原自然环境。', tags:['守宫','环境'], date:'2024-04-22' },
+    { id:'r3', title:'爬宠冬眠与过冬管理', summary:'哪些爬宠需要冬眠，如何安全冬眠，加温过冬的注意事项。', tags:['爬宠','冬眠'], date:'2024-05-18' },
+    { id:'r4', title:'陆龟饲养环境搭建指南', summary:'饲养箱温湿度、UVB灯布置、垫材选择。', tags:['陆龟','环境'], date:'2024-06-14' },
+    { id:'r5', title:'蛇类基本喂养与管理', summary:'喂食频率、活体vs冻鼠选择、蜕皮期护理。', tags:['蛇类','喂养'], date:'2024-06-28' },
+    { id:'r6', title:'变色龙日常护理要点', summary:'树栖环境布置、活体饲料喂养、压力信号识别。', tags:['变色龙','护理'], date:'2024-07-22' }
+  ]
+};
+
+const HOT_ARTICLES = [
+  { id:'h1', title:'猫咪掉毛严重怎么办？', summary:'分析猫咪掉毛的季节性、病理性原因，提供饮食调理和日常护理方案。', petType:'cat', reads:15230 },
+  { id:'h2', title:'金毛犬科学喂养指南', summary:'涵盖幼犬到老年犬的全阶段喂养方案，包括喂食量、营养配比、禁忌食物等。', petType:'dog', reads:12890 },
+  { id:'h3', title:'仓鼠饲养环境布置指南', summary:'笼子大小、垫料选择、跑轮、水壶等必需品清单。', petType:'small', reads:11240 },
+  { id:'h4', title:'鹦鹉日常饮食营养搭配', summary:'种子粮 vs 滋养丸，新鲜蔬果搭配，避免饮食单一导致营养不良。', petType:'bird', reads:9870 },
+  { id:'h5', title:'新手养鱼：鱼缸水质管理基础', summary:'氨氮、亚硝酸盐、硝酸盐的关系，换水频率和水质测试方法。', petType:'fish', reads:8650 },
+  { id:'h6', title:'巴西龟饲养全攻略', summary:'水温控制、晒背习惯、冬眠管理，新手养龟必看。', petType:'reptile', reads:7230 },
+  { id:'h7', title:'狗狗训练基础：坐下、握手、定点排便', summary:'正向训练法详解，用奖励代替惩罚，让狗狗快乐学习。', petType:'dog', reads:6890 },
+  { id:'h8', title:'英短蓝猫养护指南', summary:'体型特点、易胖体质管理、蓝毛养护、遗传性疾病预防。', petType:'cat', reads:6450 },
+  { id:'h9', title:'鹦鹉说话训练技巧', summary:'最佳训练年龄、环境选择、奖励机制，让鹦鹉早日开口。', petType:'bird', reads:5780 },
+  { id:'h10', title:'龙猫洗澡与毛护理', summary:'火山灰浴方法、频率控制、高温脱水预防。', petType:'small', reads:5120 }
+];
+
+// ========== 宠物百科交互函数 ==========
+let currentPetType = null;
+
+function showPetArticles(petType, cardElement) {
+  if (currentPetType === petType) { closeArticles(); return; }
+  currentPetType = petType;
+  document.querySelectorAll('.pet-card').forEach(c => c.classList.remove('active'));
+  if (cardElement) cardElement.classList.add('active');
+  document.getElementById('searchResults').style.display = 'none';
+  const container = document.getElementById('encyclopediaArticles');
+  const title = document.getElementById('articlesTitle');
+  const list = document.getElementById('articlesList');
+  const petNames = { dog:'狗狗', cat:'猫咪', bird:'鸟类', small:'小宠', fish:'观赏鱼', reptile:'爬宠' };
+  title.textContent = petNames[petType] + '养护文章';
+  const articles = PET_ARTICLES[petType] || [];
+  list.innerHTML = articles.map(a => '<div class="article-item" onclick="showArticleContent(\'' + a.id + '\')"><h4>' + a.title + '</h4><p>' + a.summary + '</p><div class="article-meta"><span class="tag">' + a.tags[0] + '</span><span class="tag">' + a.tags[1] + '</span><span style="margin-left:auto;color:#bbb;">' + a.date + '</span></div></div>').join('');
+  container.style.display = 'block';
+  container.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function closeArticles() {
+  document.getElementById('encyclopediaArticles').style.display = 'none';
+  document.querySelectorAll('.pet-card').forEach(c => c.classList.remove('active'));
+  currentPetType = null;
+}
+
+function searchEncyclopediaArticles(keyword) {
+  if (!keyword.trim()) { document.getElementById('searchResults').style.display = 'none'; return; }
+  const allArticles = [];
+  Object.keys(PET_ARTICLES).forEach(type => { PET_ARTICLES[type].forEach(a => { allArticles.push({ ...a, petType: type }); }); });
+  const results = allArticles.filter(a => a.title.includes(keyword) || a.summary.includes(keyword) || a.tags.some(t => t.includes(keyword)));
+  const container = document.getElementById('searchResults');
+  const title = document.getElementById('searchResultsTitle');
+  const list = document.getElementById('searchResultsList');
+  title.textContent = '搜索结果：' + keyword + '（共' + results.length + '篇）';
+  if (results.length === 0) {
+    list.innerHTML = '<div style="text-align:center;color:#999;padding:40px 0;">暂无相关百科文章，试试其他关键词~</div>';
+  } else {
+    const petEmoji = { dog:'🐕', cat:'🐈', bird:'🦜', small:'🐹', fish:'🐠', reptile:'🦎' };
+    list.innerHTML = results.map(a => '<div class="article-item"><h4>' + petEmoji[a.petType] + ' ' + a.title + '</h4><p>' + a.summary + '</p><div class="article-meta">' + a.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '<span style="margin-left:auto;color:#bbb;">' + a.date + '</span></div></div>').join('');
+  }
+  container.style.display = 'block';
+  container.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function closeSearchResults() {
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('encyclopediaSearchInput').value = '';
+}
+
+function closeSearchResults() {
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('encyclopediaSearchInput').value = '';
+}
+
+// ========== 文章详情弹窗 ==========
+const ARTICLE_CONTENT = {
+  'd1': {
+    title: '金毛犬科学喂养指南',
+    content: `<h3>🐕 金毛犬科学喂养方案</h3>
+<p>金毛寻回犬（Golden Retriever），全球公认最佳伴侣犬之一。性格温顺、智商高、服从性强。成年体重25-34kg，寿命约10-12年。</p>
+<hr>
+<h4>📊 各阶段喂食量</h4>
+<ul>
+<li><strong>幼犬（2-4月）：</strong>每日3-4餐，每餐50-80g幼犬粮</li>
+<li><strong>幼犬（5-12月）：</strong>每日3餐，逐步加量至每餐120-180g</li>
+<li><strong>成犬（1-7岁）：</strong>每日2餐，总量约600-900g/天（按体重2%-3%计算）</li>
+<li><strong>老年犬（7岁+）：</strong>每日2餐，适当减量防肥胖</li>
+</ul>
+<h4>🍖 营养黄金配比</h4>
+<ul>
+<li>蛋白质：22%-26%（优质动物蛋白为主）</li>
+<li>脂肪：12%-16%（Omega-3和Omega-6脂肪酸）</li>
+<li>碳水化合物：适量粗粮（燕麦、糙米）</li>
+<li>必须补充：葡萄糖胺+软骨素（保护髋关节）</li>
+</ul>
+<h4>✅ 推荐辅食</h4>
+<ul>
+<li>煮鸡胸肉、瘦牛肉、三文鱼（煮熟去刺）</li>
+<li>胡萝卜、西兰花、南瓜（蒸熟切碎）</li>
+<li>蓝莓、苹果（去核少量）</li>
+</ul>
+<h4>⚠️ 喂养禁忌</h4>
+<ul>
+<li>巧克力、葡萄、洋葱、大蒜 → 绝对禁止！</li>
+<li>高盐高脂人食 → 胰腺炎风险</li>
+<li>剧烈运动后立即进食 → 胃扭转风险</li>
+</ul>`
+  },
+  'd2': {
+    title: '狗狗训练基础：坐下、握手、定点排便',
+    content: `<h3>🎓 狗狗训练入门</h3>
+<p>科学的训练能够增进主人与狗狗的情感联系，同时帮助狗狗形成良好的行为习惯。核心原则是<strong>正向强化</strong>——奖励正确行为，而非惩罚错误行为。</p>
+<hr>
+<h4>🪑 第一步：坐下（Sit）</h4>
+<ol>
+<li>手持零食放在狗狗鼻子前方</li>
+<li>慢慢向上移动手，让狗狗头部跟随零食向上</li>
+<li>自然姿势下狗狗会自动坐下</li>
+<li>坐下的瞬间说"坐"并给予零食奖励</li>
+<li>每天练习3-5分钟，重复2-3次</li>
+</ol>
+<h4>🤝 第二步：握手（Shake）</h4>
+<ol>
+<li>让狗狗坐下，伸出手在它面前</li>
+<li>当狗狗抬起爪子触碰你的手时，立即说"握手"并奖励</li>
+<li>逐渐延长握手持续时间再给予奖励</li>
+</ol>
+<h4>🏠 第三步：定点排便</h4>
+<ul>
+<li>饭后、睡醒、玩耍后是排便高峰期</li>
+<li>引导到指定地点（尿垫或户外固定区域）</li>
+<li>完成后立即奖励（零食+表扬）</li>
+<li>不要在错误的地方惩罚，而是及时清理气味</li>
+</ul>`
+  },
+  'd3': {
+    title: '犬类常见皮肤病识别与预防',
+    content: `<h3>🩺 狗狗皮肤病大全</h3>
+<p>狗狗皮肤病是门诊最常见的疾病之一，约占所有疾病的20%-30%。早期识别和正确处理至关重要。</p>
+<hr>
+<h4>1️⃣ 过敏性皮炎</h4>
+<p><strong>症状：</strong>频繁挠痒、皮肤发红、耳朵发炎、爪子被舔咬</p>
+<p><strong>原因：</strong>食物过敏、花粉、尘螨、跳蚤叮咬</p>
+<p><strong>预防：</strong>定期驱虫、减少接触过敏原、必要时做过敏原检测</p>
+<h4>2️⃣ 真菌感染（癣）</h4>
+<p><strong>症状：</strong>圆形脱毛区、皮屑增多、皮肤变厚</p>
+<p><strong>治疗：</strong>抗真菌药浴+外用喷剂，严重时口服药物</p>
+<h4>3️⃣ 螨虫感染（疥螨/蠕形螨）</h4>
+<p><strong>症状：</strong>剧烈瘙痒、红斑、结痂、脱毛</p>
+<p><strong>预防：</strong>每月体外驱虫、保持环境清洁干燥</p>`
+  },
+  'd4': {
+    title: '泰迪（贵宾犬）美容护理指南',
+    content: `<h3>✂️ 泰迪美容全攻略</h3>
+<p>泰迪（贵宾犬）毛发浓密卷曲，需要定期美容护理来保持整洁美观。</p>
+<hr>
+<h4>美容频率建议</h4>
+<ul><li>全身修剪：每4-6周一次</li><li>局部修剪（脸部/臀部）：每2-3周一次</li><li>梳毛：每日或隔日一次</li><li>洗澡：每1-2周一次</li></ul>
+<h4>日常护理要点</h4>
+<ul><li>使用宠物专用洗发水，保持毛发光泽</li><li>洗澡后务必吹干，防止皮肤潮湿引发真菌</li><li>定期清洁耳朵，防止耳道感染</li><li>修剪指甲，避免过长影响行走</li></ul>`
+  },
+  'd5': {
+    title: '柯基犬健康管理要点',
+    content: `<h3>🐕 柯基犬特别健康关注</h3>
+<p>柯基（Welsh Corgi）体型矮短腿长，有其独特的健康风险需要特别注意。</p>
+<hr>
+<h4>🦴 腰椎保护</h4>
+<p>柯基是椎间盘疾病的高发品种。预防要点：</p>
+<ul><li>控制体重，避免肥胖增加腰椎负担</li><li>禁止频繁上下楼梯</li><li>提供斜坡辅助上沙发/床</li><li>使用防滑地垫，减少滑倒受伤</li></ul>
+<h4>⚖️ 体重管理</h4>
+<p>柯基贪吃且活动量相对较小，容易肥胖。建议：</p>
+<ul><li>每日喂食量按品种标准严格控制</li><li>每天散步30-60分钟</li><li>避免喂食高热量人类食物</li></ul>`
+  },
+  'd6': {
+    title: '狗狗换季护理注意事项',
+    content: `<h3>🌤️ 狗狗四季养护</h3>
+<hr>
+<h4>🌞 夏季防暑</h4>
+<ul><li>避免高温时段（10:00-16:00）外出</li><li>确保充足饮水，不要喝暴晒后的水管水</li><li>不要在封闭车内留狗狗（高温可致命）</li><li>观察中暑症状：大量喘气、流口水、虚弱→立即降温并就医</li></ul>
+<h4>❄️ 冬季保暖</h4>
+<ul><li>短毛犬建议穿保暖衣物</li><li>外出后擦拭脚掌，防止防冻剂和盐分伤害</li><li>提供温暖的休息区域</li><li>冬季可适当增加喂食量（活动量减少）</li></ul>`
+  },
+  'c1': {
+    title: '猫咪掉毛严重怎么办？',
+    content: `<h3>🐈 猫咪掉毛问题分析与解决</h3>
+<p>猫咪掉毛是正常生理现象，但过度掉毛可能暗示健康问题。</p>
+<hr>
+<h4>📅 季节性掉毛</h4>
+<p>春秋两季是猫咪换毛高峰，属于正常代谢。应对方法：</p>
+<ul><li>每天梳毛1-2次，帮助去除松动毛发</li><li>使用去浮毛梳或硅胶梳效果更佳</li><li>增加饮水，保持皮肤湿润</li></ul>
+<h4>⚠️ 病理性掉毛</h4>
+<p>以下情况需要警惕：</p>
+<ul><li>局部斑块性脱毛 → 可能是真菌感染</li><li>过度抓挠导致的脱毛 → 可能是跳蚤或过敏</li><li>全身均匀稀疏 → 可能是内分泌问题</li><li>伴随皮肤红肿、皮屑 → 建议就医</li></ul>
+<h4>🥗 饮食调理</h4>
+<ul><li>补充Omega-3脂肪酸（鱼油）</li><li>选择高质量蛋白质为主的猫粮</li><li>避免过多碳水化合物的劣质猫粮</li></ul>`
+  },
+  'c2': {
+    title: '猫砂盆选择与使用全攻略',
+    content: `<h3>🚽 猫砂盆完全指南</h3>
+<hr>
+<h4>选择要点</h4>
+<ul><li>大小：至少是猫咪身长的1.5倍</li><li>类型：开放式（适合胆小猫）、半封闭式、全封闭式（防带砂）</li><li>数量：N只猫需要N+1个猫砂盆</li></ul>
+<h4>猫砂类型对比</h4>
+<ul><li>膨润土猫砂：除臭好、结团佳、重量大</li><li>豆腐猫砂：可冲马桶、环保、粉尘少</li><li>混合猫砂：综合优点、性价比高</li><li>矿砂：传统选择、除臭能力强</li></ul>
+<h4>清洁频率</h4>
+<ul><li>每日铲屎1-2次</li><li>每月彻底更换猫砂+清洗猫砂盆</li><li>使用专用宠物清洁剂消毒</li></ul>`
+  },
+  'c3': {
+    title: '猫咪呕吐原因大解析',
+    content: `<h3>🤢 猫咪呕吐全面分析</h3>
+<hr>
+<h4>🟢 正常呕吐</h4>
+<p><strong>毛球呕吐：</strong>吐出圆柱形毛球，呈黄色/白色泡沫状，偶尔发生（1-2次/周）</p>
+<p><strong>吃太快：</strong>饭后不久吐出未消化猫粮</p>
+<h4>🟡 需要注意</h4>
+<p><strong>食物过敏/不耐受：</strong>更换猫粮后频繁呕吐，可能对新食物不适应</p>
+<p><strong>消化不良：</strong>吃了不该吃的东西（植物、虫子等）</p>
+<h4>🔴 需要立即就医</h4>
+<ul><li>连续呕吐超过24小时</li><li>呕吐物带血</li><li>伴随精神萎靡、食欲不振</li><li>疑似吞食异物（线、塑料等）</li></ul>`
+  },
+  'c4': {
+    title: '英短蓝猫养护指南',
+    content: `<h3>🐈 英短蓝猫全面养护</h3>
+<p>英国短毛猫（British Shorthair）体型圆润、性格安静，是最受欢迎的家猫品种之一。</p>
+<hr>
+<h4>⚖️ 体重管理</h4>
+<p>英短是著名"易胖体质"，成年公猫可达6-8kg。预防肥胖：</p>
+<ul><li>每日定时定量喂食，不要自由采食</li><li>选择高蛋白、低脂的优质猫粮</li><li>每天互动游戏15-20分钟</li><li>监控体重，每月称重一次</li></ul>
+<h4>✨ 蓝毛养护</h4>
+<ul><li>每周梳理1-2次，换季期每天梳</li><li>使用金属排梳深入底层绒毛</li><li>定期洗澡（1-2月一次），使用宠物专用沐浴露</li></ul>`
+  },
+  'c5': {
+    title: '猫咪行为语言解读',
+    content: `<h3>🗣️ 猫咪行为学</h3>
+<hr>
+<h4>🐱 尾巴语言</h4>
+<ul><li>尾巴竖起 → 友好、自信</li><li>尾巴快速摆动 → 烦躁、准备攻击</li><li>尾巴夹在两腿间 → 恐惧、服从</li><li>尾巴膨胀变粗 → 受到威胁、炸毛</li></ul>
+<h4>🔊 声音含义</h4>
+<ul><li>呼噜声（Purring）→ 满足、放松（也可能是疼痛时的自我安慰）</li><li>喵喵叫 → 向人类沟通的方式</li><li>嘶嘶声 → 警告、防御</li><li>低吼（Growling）→ 准备攻击</li></ul>
+<h4>👂 耳朵姿态</h4>
+<ul><li>耳朵朝前 → 专注、好奇</li><li>耳朵侧贴（飞机耳）→ 紧张、不满</li><li>耳朵朝后 → 害怕、防御</li></ul>`
+  },
+  'c6': {
+    title: '室内养猫的环境布置',
+    content: `<h3>🏠 完美猫屋打造</h3>
+<hr>
+<h4>必备物品清单</h4>
+<ul><li>猫砂盆 × 2（多一只猫就多一个）</li><li>猫抓板 × 3-5（放置在各个角落）</li><li>猫爬架（提供垂直活动空间）</li><li>食盆+水碗 × 2-3（分散放置）</li><li>猫窝/垫子 × 2-3</li></ul>
+<h4>安全防护</h4>
+<ul><li>封窗！安装牢固的纱窗/防护网</li><li>收好电线、绳子等可能被啃咬的物品</li><li>移开有毒植物（百合、绿萝等）</li><li>柜门锁好（清洁剂、药品等危险品）</li></ul>`
+  },
+  'b1': {
+    title: '鹦鹉日常饮食营养搭配',
+    content: `<h3>🦜 鹦鹉科学喂养</h3>
+<hr>
+<h4>推荐饮食比例</h4>
+<ul><li>滋养丸：50%（主食，营养均衡）</li><li>种子粮：40%（葵花籽、小米、高粱等）</li><li>新鲜蔬果：10%（蔬菜为主，水果为辅）</li></ul>
+<h4>推荐食物清单</h4>
+<p><strong>蔬菜：</strong>胡萝卜、西兰花、菠菜、甜椒</p>
+<p><strong>水果：</strong>苹果（去核）、蓝莓、香蕉、芒果</p>
+<p><strong>坚果：</strong>核桃、杏仁（少量，去盐）</p>
+<h4>⚠️ 绝对禁忌</h4>
+<ul><li>牛油果（剧毒！少量即可致死）</li><li>巧克力、咖啡因、酒精</li><li>洋葱、大蒜</li><li>苹果籽、樱桃籽等水果种子</li></ul>`
+  },
+  'b2': {
+    title: '鸟类羽毛保养与换羽期护理',
+    content: `<h3>🪶 鸟类羽毛健康</h3>
+<hr>
+<h4>正常换羽特征</h4>
+<ul><li>换羽期通常持续6-12周</li><li>羽毛逐渐脱落，新羽毛长出</li><li>伴随轻微烦躁、食欲波动</li></ul>
+<h4>换羽期护理</h4>
+<ul><li>增加蛋白质摄入（滋养丸+鸡蛋黄）</li><li>提供温水浴盆或喷雾让鸟儿自行清洁</li><li>避免突然改变笼位和环境</li><li>减少应激，轻声细语交流</li></ul>
+<h4>⚠️ 异常掉羽信号</h4>
+<ul><li>大块皮肤裸露 → 可能皮肤病或寄生虫</li><li>拔毛行为 → 可能是心理压力或营养不足</li><li>频繁抓挠 → 可能有螨虫</li></ul>`
+  },
+  'b3': {
+    title: '鹦鹉说话训练技巧',
+    content: `<h3>🗣️ 教鹦鹉学语</h3>
+<hr>
+<h4>最佳训练时机</h4>
+<ul><li>黑顶鹦鹉、亚马逊鹦鹉、非洲灰鹦鹉最有天赋</li><li>最佳年龄：3-6个月（断奶后）</li><li>清晨和傍晚是训练黄金时间</li></ul>
+<h4>训练步骤</h4>
+<ol><li>先建立亲密关系，让鹦鹉信任你</li><li>选择简单的词语开始（"你好""再见"）</li><li>每天固定时间，重复3-5次</li><li>说对立刻给予奖励（零食+表扬）</li><li>保持耐心，可能需要几周才听到第一个字</li></ol>
+<h4>小技巧</h4>
+<ul><li>在特定情境下教学（开门时说"你好"）</li><li>语气夸张、语调变化有助于记忆</li><li>使用录音笔回放辅助训练</li></ul>`
+  },
+  's1': {
+    title: '仓鼠饲养环境布置指南',
+    content: `<h3>🐹 仓鼠新手装备</h3>
+<hr>
+<h4>基础装备清单</h4>
+<ul><li><strong>笼子：</strong>最小面积60×40cm（单只仓鼠）</li><li><strong>垫料：</strong>木屑/纸棉，厚度5-8cm</li><li><strong>跑轮：</strong>直径17-20cm（视品种而定）</li><li><strong>水壶：</strong>滚珠式挂壶</li><li><strong>食盆：</strong>陶瓷材质不易打翻</li><li><strong>躲藏处：</strong>小木屋或陶瓷窝</li></ul>
+<h4>环境布置技巧</h4>
+<ul><li>垫料铺厚一些，让仓鼠有打洞乐趣</li><li>跑轮放在角落安静处</li><li>放置磨牙石/木块</li><li>添加棉质筑巢材料</li></ul>`
+  },
+  's2': {
+    title: '兔子健康信号识别',
+    content: `<h3>🐰 兔子日常健康检查</h3>
+<hr>
+<h4>健康兔子的标志</h4>
+<ul><li>食欲旺盛，每天定时吃东西</li><li>便便饱满圆润，数量充足</li><li>眼睛明亮、耳朵干净</li><li>活泼好动，对周围环境感兴趣</li></ul>
+<h4>异常信号识别</h4>
+<ul><li>不吃不喝 → 胃肠停滞，需紧急就医</li><li>便便变小或消失 → 可能是毛球堵塞</li><li>耳朵内有黑色污垢 → 可能是耳螨</li><li>流鼻涕、打喷嚏 → 呼吸道感染</li></ul>`
+  },
+  's3': {
+    title: '豚鼠维生素C补充指南',
+    content: `<h3>🐹 豚鼠营养学</h3>
+<hr>
+<h4>为什么需要维生素C？</h4>
+<p>豚鼠和人类一样无法自身合成维生素C，必须通过饮食补充。缺乏会导致<strong>坏血病</strong>。</p>
+<h4>补充方式</h4>
+<ul><li><strong>首选：</strong>专用维生素C片剂（每日4-10mg）</li><li><strong>食物：</strong>彩椒（含量最高）、西兰花、草莓</li><li><strong>饲料：</strong>选择 fortified（强化VC）的豚鼠粮</li></ul>
+<h4>缺乏症状</h4>
+<ul><li>食欲下降、体重减轻</li><li>被毛粗糙、关节肿胀</li><li>不愿行走、行动迟缓</li><li>出血（牙龈/鼻端）</li></ul>`
+  },
+  'f1': {
+    title: '新手养鱼：鱼缸水质管理基础',
+    content: `<h3>🐠 养鱼先养水</h3>
+<hr>
+<h4>水的三大指标</h4>
+<ul><li><strong>pH值：</strong>大多数热带鱼适宜6.5-7.5</li><li><strong>氨氮（NH3）：</strong>必须为0，有毒物质</li><li><strong>亚硝酸盐（NO2）：</strong>必须低于0.25mg/L</li></ul>
+<h4>建缸流程（开缸）</h4>
+<ol><li>清洗鱼缸→加水→开过滤器+加热棒</li><li>加入硝化细菌制剂</li><li>空缸运行3-7天（培养菌种）</li><li>放入闯缸鱼（便宜、耐养的品种）</li><li>观察水质稳定后（约2周）再正式养鱼</li></ol>
+<h4>换水频率</h4>
+<ul><li>每次换1/4-1/3水量</li><li>频率：每周1-2次</li><li>新水需除氯（晾晒24小时或用水质安定剂）</li><li>换水温差控制在±2°C以内</li></ul>`
+  },
+  'f2': {
+    title: '热带鱼混养指南',
+    content: `<h3>🐠 和谐鱼缸搭建</h3>
+<hr>
+<h4>混选基本原则</h4>
+<ul><li>体型相近（相差过大容易被吃掉）</li><li>水温、pH值要求相近</li><li>习性互补（上层鱼+中层鱼+下层鱼）</li><li>避免领地意识强的品种混养</li></ul>
+<h4>推荐新手混养组合</h4>
+<ul><li>孔雀鱼 + 鼠鱼 + 小精灵鱼</li><li>红绿灯鱼 + 宝莲灯鱼 + 黑裙鱼</li><li>鹦鹉鱼 + 地图鱼 + 战船鱼（大型缸）</li></ul>
+<h4>不宜混养的鱼</h4>
+<ul><li>虎皮鱼（爱咬其他鱼的鱼鳍）</li><li>斗鱼（同性相争）</li><li>慈鲷科（领地性强，好斗）</li></ul>`
+  },
+  'r1': {
+    title: '巴西龟饲养全攻略',
+    content: `<h3>🐢 新手养龟指南</h3>
+<hr>
+<h4>饲养环境</h4>
+<ul><li>水位：过背5-10cm（深水需要晒背石）</li><li>晒背区：露出水面平台+UVB灯</li><li>水温：22-28°C（冬季可冬眠）</li><li>过滤：建议使用外置滤筒</li></ul>
+<h4>喂食要点</h4>
+<ul><li>幼龟每日1次，成龟每2-3天1次</li><li>主食：专用龟粮 + 小鱼虾</li><li>辅食：少量蔬菜、水果粒</li><li>忌：高盐、高脂人食</li></ul>
+<h4>冬眠管理</h4>
+<ul><li>5岁以下可冬眠，5岁以上不建议</li><li>冬眠前停食1-2周清肠</li><li>水温降至15°C以下进入冬眠</li><li>定期换水，保持水质清洁</li></ul>`
+  },
+  'r2': {
+    title: '守宫（壁虎）饲养环境布置',
+    content: `<h3>🦎 豹纹守宫饲养</h3>
+<hr>
+<h4>饲养箱规格</h4>
+<ul><li>最小尺寸：60×45×45cm（单只）</li><li>材质：玻璃缸、塑料整理箱均可</li></ul>
+<h4>温湿度控制</h4>
+<ul><li>热区：28-32°C（加热垫+温控器）</li><li>冷区：24-26°C（梯度温度让守宫自行选择）</li><li>湿度：40-60%（太干会蜕皮不全）</li></ul>
+<h4>躲避穴设置</h4>
+<ul><li>干区躲窝（便于蜕皮）</li><li>湿区躲窝（放湿苔藓，帮助保湿）</li><li>顶部躲窝（可选）</li></ul>`
+  },
+  'h1': {
+    title: '猫咪掉毛严重怎么办？',
+    content: '请参阅上方「猫咪养护指南」文章《猫咪掉毛严重怎么办？》。'
+  },
+  'h2': {
+    title: '金毛犬科学喂养指南',
+    content: '请参阅上方「狗狗养护指南」文章《金毛犬科学喂养指南》。'
+  },
+  'h3': {
+    title: '仓鼠饲养环境布置指南',
+    content: '请参阅上方「小宠养护指南」文章《仓鼠饲养环境布置指南》。'
+  },
+  'h4': {
+    title: '鹦鹉日常饮食营养搭配',
+    content: '请参阅上方「鸟类养护指南」文章《鹦鹉日常饮食营养搭配》。'
+  },
+  'h5': {
+    title: '新手养鱼：鱼缸水质管理基础',
+    content: '请参阅上方「观赏鱼养护指南」文章《新手养鱼：鱼缸水质管理基础》。'
+  },
+  'h6': {
+    title: '巴西龟饲养全攻略',
+    content: '请参阅上方「爬宠养护指南」文章《巴西龟饲养全攻略》。'
+  },
+  'h7': {
+    title: '狗狗训练基础：坐下、握手、定点排便',
+    content: '请参阅上方「狗狗养护指南」文章《狗狗训练基础：坐下、握手、定点排便》。'
+  },
+  'h8': {
+    title: '英短蓝猫养护指南',
+    content: '请参阅上方「猫咪养护指南」文章《英短蓝猫养护指南》。'
+  },
+  'h9': {
+    title: '鹦鹉说话训练技巧',
+    content: '请参阅上方「鸟类养护指南」文章《鹦鹉说话训练技巧》。'
+  },
+  'h10': {
+    title: '龙猫洗澡与毛护理',
+    content: '请参阅上方「小宠养护指南」文章《龙猫洗澡与毛护理》。'
+  }
+};
+
+function showArticleContent(articleId) {
+  const article = ARTICLE_CONTENT[articleId];
+  if (!article) return;
+  const overlay = document.getElementById('articleDetailOverlay');
+  const titleEl = document.getElementById('articleDetailTitle');
+  const contentEl = document.getElementById('articleDetailContent');
+  if (!overlay || !titleEl || !contentEl) return;
+  titleEl.textContent = article.title;
+  contentEl.innerHTML = article.content;
+  overlay.classList.add('show');
+  document.body.classList.add('no-scroll');
+}
+
+function closeArticleDetail() {
+  const overlay = document.getElementById('articleDetailOverlay');
+  if (overlay) overlay.classList.remove('show');
+  document.body.classList.remove('no-scroll');
+}
+
+function renderHotArticles() {
+  const list = document.getElementById('hotArticlesList');
+  if (!list) return;
+  list.innerHTML = HOT_ARTICLES.map((a, i) => '<div class="hot-article-item" onclick="showArticleContent(\'' + a.id + '\')"><span class="article-rank">' + (i+1) + '</span><h4>' + a.title + '</h4><p>' + a.summary + '</p><div class="article-meta" style="margin-top:10px;"><span class="tag">热门</span><span style="margin-left:auto;color:#bbb;">' + a.reads.toLocaleString() + ' 次阅读</span></div></div>').join('');
+}
+
+// 选择心情
+function selectMood(btn) {
+  document.querySelectorAll('#moodSelector .mood-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ========== 宠物日记功能 ==========
+const DIARY_KEY = 'petcare_diary_entries';
+const PETS_KEY = 'petcare_pets';
+const CURRENT_PET_KEY = 'petcare_current_pet';
+
+// 默认宠物列表
+const DEFAULT_PETS = [
+  { id: 'pet_1', name: '旺财', emoji: '🐕', type: 'dog', breed: '金毛', age: '2岁', addedAt: '2024-01-15' },
+  { id: 'pet_2', name: '咪咪', emoji: '🐈', type: 'cat', breed: '英短蓝猫', age: '1岁', addedAt: '2024-03-20' }
+];
+
+function loadPets() {
+  try {
+    const stored = localStorage.getItem(PETS_KEY);
+    return stored ? JSON.parse(stored) : [...DEFAULT_PETS];
+  } catch { return [...DEFAULT_PETS]; }
+}
+
+function savePets(list) {
+  localStorage.setItem(PETS_KEY, JSON.stringify(list));
+}
+
+function getCurrentPet() {
+  return localStorage.getItem(CURRENT_PET_KEY) || 'pet_1';
+}
+
+function setCurrentPet(id) {
+  localStorage.setItem(CURRENT_PET_KEY, id);
+  renderDiaryPetSelector();
+  renderDiaryTimeline();
+  renderCalendarView();
+  renderDiaryStats();
+}
+
+function addNewPet() {
+  const name = prompt('请输入宠物名字：');
+  if (!name || !name.trim()) return;
+  
+  const typeMap = {
+    '狗狗': 'dog', '猫咪': 'cat', '鸟类': 'bird',
+    '小宠': 'small', '观赏鱼': 'fish', '爬宠': 'reptile'
+  };
+  const petType = prompt(
+    '请选择宠物类型：\n1. 狗狗\n2. 猫咪\n3. 鸟类\n4. 小宠\n5. 观赏鱼\n6. 爬宠\n\n输入数字：',
+    '1'
+  );
+  
+  const typeKeys = Object.keys(typeMap);
+  let type = 'dog';
+  let emoji = '🐕';
+  if (petType && typeMap[typeKeys[parseInt(petType)-1]]) {
+    type = typeMap[typeKeys[parseInt(petType)-1]];
+    const emojiMap = { dog:'🐕', cat:'🐈', bird:'🦜', small:'🐹', fish:'🐠', reptile:'🦎' };
+    emoji = emojiMap[type] || '🐾';
+  }
+  
+  const breed = prompt('请输入品种（如：金毛、英短）：', '未知');
+  const age = prompt('请输入年龄（如：1岁、3个月）：', '未知');
+  
+  const newPet = {
+    id: 'pet_' + Date.now().toString(36),
+    name: name.trim(),
+    emoji: emoji,
+    type: type,
+    breed: breed || '未知',
+    age: age || '未知',
+    addedAt: new Date().toISOString().split('T')[0]
+  };
+  
+  const pets = loadPets();
+  pets.push(newPet);
+  savePets(pets);
+  setCurrentPet(newPet.id);
+  renderDiaryPetSelector();
+}
+
+function deletePet(petId) {
+  const pets = loadPets();
+  if (pets.length <= 1) {
+    alert('至少保留一只宠物哦~');
+    return;
+  }
+  if (!confirm('确定要删除这只宠物吗？相关日记也会被删除。')) return;
+  
+  savePets(pets.filter(p => p.id !== petId));
+  if (getCurrentPet() === petId) {
+    setCurrentPet(pets.filter(p => p.id !== petId)[0]?.id || pets[0].id);
+  }
+  renderDiaryPetSelector();
+}
+
+function renderDiaryPetSelector() {
+  const container = document.getElementById('diaryPetSelector');
+  if (!container) return;
+  
+  const pets = loadPets();
+  const current = getCurrentPet();
+  
+  container.innerHTML = pets.map(p => `
+    <div class="pet-chip ${p.id === current ? 'active' : ''}" onclick="setCurrentPet('${p.id}')">
+      <span class="emoji">${p.emoji}</span>
+      <span class="name">${p.name} (${p.breed})</span>
+      ${pets.length > 1 ? `<button onclick="event.stopPropagation(); deletePet('${p.id}')" title="删除" style="background:none;border:none;cursor:pointer;font-size:14px;color:#999;margin-left:4px;">✕</button>` : ''}
+    </div>
+  `).join('') + `
+    <div class="pet-chip" onclick="addNewPet()" style="border-style:dashed;opacity:0.7;">
+      <span class="add-btn">＋</span>
+      <span class="name">添加新宠物</span>
+    </div>
+  `;
+}
+
+function loadDiaryEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(DIARY_KEY)) || [];
+  } catch { return []; }
+}
+
+function saveDiaryEntryToStorage(entries) {
+  localStorage.setItem(DIARY_KEY, JSON.stringify(entries));
+}
+
+// 保存日记
+function saveDiaryEntry() {
+  const current = getCurrentPet();
+  const pets = loadPets();
+  const pet = pets.find(p => p.id === current);
+  
+  const date = document.getElementById('diaryDate').value;
+  const mood = document.querySelector('#moodSelector .mood-btn.active')?.dataset.mood || '😊';
+  const feed = document.getElementById('diaryFeed').value;
+  const poop = document.getElementById('diaryPoop').value;
+  const activity = document.getElementById('diaryActivity').value;
+  const note = document.getElementById('diaryNote').value.trim();
+  
+  if (!date) { alert('请选择日期'); return; }
+  if (!note) { alert('请写一些内容吧~'); return; }
+  
+  const entry = {
+    id: Date.now().toString(36),
+    petId: current,
+    petName: pet?.name || '',
+    petEmoji: pet?.emoji || '🐾',
+    date: date,
+    mood: mood,
+    feed: feed,
+    poop: poop,
+    activity: activity,
+    note: note,
+    createdAt: new Date().toISOString()
+  };
+  
+  const entries = loadDiaryEntries();
+  entries.unshift(entry);
+  saveDiaryEntryToStorage(entries);
+  
+  // 重置表单
+  document.getElementById('diaryDate').value = '';
+  document.getElementById('diaryFeed').value = '';
+  document.getElementById('diaryPoop').value = '';
+  document.getElementById('diaryActivity').value = '';
+  document.getElementById('diaryNote').value = '';
+  document.querySelectorAll('#moodSelector .mood-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+  
+  alert('🎉 日记保存成功！');
+  renderDiaryTimeline();
+  renderCalendarView();
+  renderDiaryStats();
+}
+
+// 渲染时间线
+function renderDiaryTimeline() {
+  const container = document.getElementById('diaryTimeline');
+  if (!container) return;
+  
+  const current = getCurrentPet();
+  const entries = loadDiaryEntries().filter(e => e.petId === current);
+  
+  if (entries.length === 0) {
+    container.innerHTML = `
+      <div class="diary-no-entries">
+        <div class="empty-icon">📔</div>
+        <p>还没有写过日记哦</p>
+        <p style="font-size:13px;color:#bbb;margin-top:8px;">上面的表格就可以记录宠物的每一天~</p>
+      </div>`;
+    return;
+  }
+  
+  // 按日期分组
+  const grouped = {};
+  entries.forEach(e => {
+    if (!grouped[e.date]) grouped[e.date] = [];
+    grouped[e.date].push(e);
+  });
+  
+  const dates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+  
+  container.innerHTML = dates.map(date => `
+    <div style="margin-bottom: 20px;">
+      <div style="font-size:14px;color:#8B5A2B;font-weight:500;margin-bottom:12px;padding-left:8px;position:relative;">
+        ${formatDiaryDate(date)}
+      </div>
+      ${grouped[date].map(e => `
+        <div class="diary-timeline-item" onclick="showDiaryDetail('${e.id}')">
+          <div class="diary-timeline-header">
+            <span class="diary-timeline-mood">${e.mood}</span>
+            <span class="diary-timeline-title">🐾 日记</span>
+            <span style="font-size:12px;color:#999;">${e.feed || ''} ${e.poop || ''} ${e.activity || ''}</span>
+          </div>
+          <div class="diary-timeline-content">${escHtml(e.note)}</div>
+          <div class="diary-timeline-stats">
+            ${e.feed ? '<span class="stat-chip">🍖 ' + e.feed + '</span>' : ''}
+            ${e.poop ? '<span class="stat-chip">💩 ' + e.poop + '</span>' : ''}
+            ${e.activity ? '<span class="stat-chip">🏃 ' + e.activity + '</span>' : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function formatDiaryDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const today = new Date(new Date().toDateString());
+  const diff = Math.floor((d - today) / 86400000);
+  const days = ['周日','周一','周二','周三','周四','周五','周六'];
+  
+  let prefix = '';
+  if (diff === 0) prefix = '今天';
+  else if (diff === 1) prefix = '明天';
+  else if (diff === -1) prefix = '昨天';
+  else prefix = dateStr;
+  
+  return `${prefix} ${days[d.getDay()]}`;
+}
+
+function showDiaryDetail(id) {
+  const entries = loadDiaryEntries();
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+  
+  const overlay = document.getElementById('diaryModalOverlay');
+  const titleEl = document.getElementById('diaryModalTitle');
+  const bodyEl = document.getElementById('diaryModalBody');
+  
+  titleEl.textContent = `${entry.petEmoji} ${entry.petName}的日记`;
+  bodyEl.innerHTML = `
+    <div class="detail-field">
+      <div class="detail-label">日期</div>
+      <div class="detail-value">${formatDiaryDate(entry.date)}</div>
+    </div>
+    <div class="detail-field">
+      <div class="detail-label">当天心情</div>
+      <div class="detail-value" style="font-size:24px;">${entry.mood}</div>
+    </div>
+    <div class="detail-field">
+      <div class="detail-label">喂养情况</div>
+      <div class="detail-value">${entry.feed || '未记录'}</div>
+    </div>
+    <div class="detail-field">
+      <div class="detail-label">排泄情况</div>
+      <div class="detail-value">${entry.poop || '未记录'}</div>
+    </div>
+    <div class="detail-field">
+      <div class="detail-label">活动量</div>
+      <div class="detail-value">${entry.activity || '未记录'}</div>
+    </div>
+    <div class="detail-field">
+      <div class="detail-label">日记内容</div>
+      <div class="detail-value" style="line-height:1.8;white-space:pre-wrap;">${escHtml(entry.note)}</div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
+      <button onclick="deleteDiaryEntry('${entry.id}')" style="padding:8px 20px;border:1px solid #ff6b6b;border-radius:20px;background:white;color:#ff6b6b;cursor:pointer;font-size:13px;">删除此条</button>
+    </div>
+  `;
+  
+  overlay.classList.add('show');
+}
+
+function closeDiaryModal() {
+  document.getElementById('diaryModalOverlay').classList.remove('show');
+}
+
+function deleteDiaryEntry(id) {
+  if (!confirm('确定删除这条日记吗？')) return;
+  const entries = loadDiaryEntries().filter(e => e.id !== id);
+  saveDiaryEntryToStorage(entries);
+  closeDiaryModal();
+  renderDiaryTimeline();
+  renderCalendarView();
+  renderDiaryStats();
+}
+
+// 日历视图
+let calendarYear, calendarMonth;
+
+function initCalendar() {
+  const now = new Date();
+  calendarYear = now.getFullYear();
+  calendarMonth = now.getMonth();
+  renderCalendarView();
+}
+
+function changeCalendarMonth(delta) {
+  calendarMonth += delta;
+  if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+  if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+  renderCalendarView();
+}
+
+function renderCalendarView() {
+  const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('calendarTitle').textContent = `${calendarYear}年${monthNames[calendarMonth]}`;
+  
+  const container = document.getElementById('calendarDays');
+  if (!container) return;
+  
+  const firstDay = new Date(calendarYear, calendarMonth, 1);
+  const lastDay = new Date(calendarYear, calendarMonth + 1, 0);
+  const startWeekday = firstDay.getDay();
+  
+  const entries = loadDiaryEntries();
+  const current = getCurrentPet();
+  const monthEntries = entries.filter(e => {
+    if (e.petId !== current) return false;
+    const d = new Date(e.date);
+    return d.getFullYear() === calendarYear && d.getMonth() === calendarMonth;
+  });
+  
+  // 计算每天的条目数用于热力图深浅
+  const dayCounts = {};
+  monthEntries.forEach(e => {
+    const day = new Date(e.date).getDate();
+    dayCounts[day] = (dayCounts[day] || 0) + 1;
+  });
+  
+  const maxCount = Math.max(...Object.values(dayCounts), 1);
+  
+  const today = new Date();
+  let html = '';
+  
+  // 空白占位
+  for (let i = 0; i < startWeekday; i++) {
+    html += '<div class="calendar-day empty"></div>';
+  }
+  
+  // 填充日期
+  for (let d = 1; d <= lastDay.getDate(); d++) {
+    const isToday = (today.getFullYear() === calendarYear && today.getMonth() === calendarMonth && today.getDate() === d);
+    const hasEntry = dayCounts[d] > 0;
+    const intensity = hasEntry ? dayCounts[d] / maxCount : 0;
+    
+    let classes = 'calendar-day';
+    if (isToday) classes += ' today';
+    if (hasEntry) classes += ' has-entry';
+    
+    html += `<div class="${classes}" onclick="showDiaryEntriesForDate('${calendarYear}-${String(calendarMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}')" style="${hasEntry ? `background:rgba(255,179,71,${0.1 + intensity * 0.6});` : ''}">${d}</div>`;
+  }
+  
+  container.innerHTML = html;
+}
+
+function showDiaryEntriesForDate(dateStr) {
+  const entries = loadDiaryEntries();
+  const current = getCurrentPet();
+  const dayEntries = entries.filter(e => e.petId === current && e.date === dateStr);
+  
+  if (dayEntries.length === 0) return;
+  if (dayEntries.length === 1) {
+    showDiaryDetail(dayEntries[0].id);
+  } else {
+    // 多条日记时显示摘要
+    const overlay = document.getElementById('diaryModalOverlay');
+    const titleEl = document.getElementById('diaryModalTitle');
+    const bodyEl = document.getElementById('diaryModalBody');
+    
+    titleEl.textContent = `${dateStr} 的日记`;
+    bodyEl.innerHTML = dayEntries.map(e => `
+      <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f0f0;cursor:pointer;" onclick="showDiaryDetail('${e.id}')">
+        <div style="font-size:20px;margin-bottom:4px;">${e.mood}</div>
+        <div style="font-size:14px;line-height:1.6;word-break:break-all;">${escHtml(e.note)}</div>
+        <div style="font-size:12px;color:#999;margin-top:4px;">${e.feed || ''} ${e.poop || ''} ${e.activity || ''}</div>
+      </div>
+    `).join('');
+    
+    overlay.classList.add('show');
+  }
+}
+
+// 统计视图
+function renderDiaryStats() {
+  const container = document.getElementById('diaryStatsGrid');
+  if (!container) return;
+  
+  const current = getCurrentPet();
+  const entries = loadDiaryEntries().filter(e => e.petId === current);
+  const total = entries.length;
+  
+  if (total === 0) {
+    container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#999;padding:40px;">暂无统计数据，先写几篇日记吧~</div>';
+    return;
+  }
+  
+  // 情绪统计
+  const moodCounts = {};
+  entries.forEach(e => { moodCounts[e.mood] = (moodCounts[e.mood] || 0) + 1; });
+  const topMood = Object.entries(moodCounts).sort((a,b) => b[1]-a[1])[0];
+  
+  // 喂养统计
+  const feedCounts = {};
+  entries.filter(e=>e.feed).forEach(e => { feedCounts[e.feed] = (feedCounts[e.feed]||0)+1; });
+  const topFeed = Object.entries(feedCounts).sort((a,b)=>b[1]-a[1])[0];
+  
+  // 活动统计
+  const actCounts = {};
+  entries.filter(e=>e.activity).forEach(e => { actCounts[e.activity]=(actCounts[e.activity]||0)+1; });
+  const topAct = Object.entries(actCounts).sort((a,b)=>b[1]-a[1])[0];
+  
+  // 最近连续记录天数
+  const sortedDates = [...new Set(entries.map(e=>e.date))].sort().reverse();
+  let consecutive = 0;
+  let checkDate = new Date();
+  for (let i = 0; i < 100; i++) {
+    const ds = checkDate.toISOString().split('T')[0];
+    if (sortedDates.includes(ds)) {
+      consecutive++;
+      checkDate.setDate(checkDate.getDate()-1);
+    } else {
+      break;
+    }
+  }
+  
+  const moodEmojis = ['😊','😋','😴','🤒','🎉','😢'];
+  
+  container.innerHTML = `
+    <div style="background:linear-gradient(135deg,#FFF5EB,#FFF0F5);border-radius:20px;padding:24px;text-align:center;">
+      <div style="font-size:36px;font-weight:700;color:#8B5A2B;">${total}</div>
+      <div style="font-size:13px;color:#6B4F3A;margin-top:4px;">总记数</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#F0FFF4,#FFF5EB);border-radius:20px;padding:24px;text-align:center;">
+      <div style="font-size:36px;">${topMood ? topMood[0] : '📊'}</div>
+      <div style="font-size:13px;color:#6B4F3A;margin-top:4px;">最常心情</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#E8F8FF,#F0FFF4);border-radius:20px;padding:24px;text-align:center;">
+      <div style="font-size:36px;font-weight:700;color:#8B5A2B;">${consecutive}</div>
+      <div style="font-size:13px;color:#6B4F3A;margin-top:4px;">连续记录天数</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#FFF0F5,#FFE5F0);border-radius:20px;padding:24px;text-align:center;">
+      <div style="font-size:20px;">🔥${topFeed ? ' '+topFeed[0] : ''}</div>
+      <div style="font-size:13px;color:#6B4F3A;margin-top:4px;">最爱食物(${topFeed?topFeed[1]:0}次)</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#E5F5FF,#F0FFF4);border-radius:20px;padding:24px;text-align:center;">
+      <div style="font-size:20px;">🏃${topAct ? ' '+topAct[0] : ''}</div>
+      <div style="font-size:13px;color:#6B4F3A;margin-top:4px;">最多活动(${topAct?topAct[1]:0}次)</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#FFF5EB,#E5F5FF);border-radius:20px;padding:24px;text-align:center;">
+      <div style="font-size:36px;font-weight:700;color:#8B5A2B;">${total > 30 ? '🏆' : total > 10 ? '⭐' : '📝'}</div>
+      <div style="font-size:13px;color:#6B4F3A;margin-top:4px;">称号：${total > 30 ? '资深铲屎官' : total > 10 ? '爱心铲屎官' : '新手铲屎官'}</div>
+    </div>
+  `;
+}
+
+// 切换视图
+function switchDiaryView(view) {
+  document.querySelectorAll('.diary-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+  document.getElementById('diaryForm').style.display = (view === 'timeline') ? 'block' : 'none';
+  document.getElementById('diaryTimeline').style.display = (view === 'timeline') ? 'block' : 'none';
+  document.getElementById('diaryCalendarView').style.display = (view === 'calendar') ? 'block' : 'none';
+  document.getElementById('diaryStatsView').style.display = (view === 'stats') ? 'block' : 'none';
+  
+  if (view === 'calendar') renderCalendarView();
+  if (view === 'stats') renderDiaryStats();
+  if (view === 'timeline') renderDiaryTimeline();
+}
+
+// 初始化所有模块
+(function initAll() {
+  // 检测是否通过Flask服务器访问
+  if (window.location.protocol === 'file:') {
+    document.body.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:linear-gradient(135deg,#F0FFF4,#FFF5EB);padding:20px;text-align:center;">
+        <div style="font-size:80px;margin-bottom:20px;">🐾</div>
+        <h1 style="color:#2D5016;margin-bottom:16px;">需要启动后端服务器</h1>
+        <p style="color:#666;font-size:16px;max-width:500px;line-height:1.6;margin-bottom:30px;">
+          请双击运行 <strong>启动宠物管家网站.bat</strong> 文件，<br>然后在浏览器中访问 <strong>http://localhost:5555</strong>
+        </p>
+        <div style="background:white;padding:20px 30px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.1);margin-bottom:30px;">
+          <div style="font-size:14px;color:#999;margin-bottom:8px;">启动步骤：</div>
+          <div style="font-size:15px;color:#333;text-align:left;line-height:2;">
+            1️⃣ 启动后端服务<br>
+            2️⃣ 等待服务器启动<br>
+            3️⃣ 访问网站地址
+          </div>
+        </div>
+        <button onclick="location.reload()" style="padding:12px 30px;background:linear-gradient(135deg,#74B9FF,#A29BFE);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;">
+          我已启动服务器，点击访问 →
+        </button>
+      </div>
+    `;
+    return; // 阻止后续初始化
+  }
+  
+  // 核心功能卡片
+  renderFeatures();
+  
+  // 养护提醒
+  renderReminders();
+  
+  // 热门百科
+  renderHotArticles();
+  
+  // 宠物日记
+  const dateInput = document.getElementById('diaryDate');
+  if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+  renderDiaryPetSelector();
+  renderDiaryTimeline();
+  initCalendar();
+})();
+
+// 动画样式
+const style = document.createElement('style');
+style.textContent = `
+  .typing { display: inline-block; animation: pulse 1.5s ease-in-out infinite; }
+  .dots::after { content: ''; animation: dots 1.5s steps(4, end) infinite; }
+  @keyframes dots { 0%,20%{content:'.'} 40%{content:'..'} 60%{content:'...'} 80%,100%{content:''} }
+  .reminder-item { cursor: default; transition: all 0.3s; }
+  .reminder-item:hover { background: #FFF5EB; }
+`;
+document.head.appendChild(style);
+
+// ========== 登录/注册功能 ==========
+function showLoginModal() {
+  closeRegisterModal();
+  document.getElementById('loginModal').classList.add('show');
+  document.body.classList.add('no-scroll');
+}
+
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.remove('show');
+  document.body.classList.remove('no-scroll');
+  var msg = document.getElementById('loginMessage');
+  msg.className = 'auth-message';
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+}
+
+function showRegisterModal() {
+  closeLoginModal();
+  document.getElementById('registerModal').classList.add('show');
+  document.body.classList.add('no-scroll');
+}
+
+function closeRegisterModal() {
+  document.getElementById('registerModal').classList.remove('show');
+  document.body.classList.remove('no-scroll');
+  var msg = document.getElementById('registerMessage');
+  msg.className = 'auth-message';
+  document.getElementById('registerUsername').value = '';
+  document.getElementById('registerPassword').value = '';
+  document.getElementById('registerConfirmPassword').value = '';
+  document.getElementById('registerEmail').value = '';
+}
+
+function switchToRegister() {
+  closeLoginModal();
+  showRegisterModal();
+}
+
+function switchToLogin() {
+  closeRegisterModal();
+  showLoginModal();
+}
+
+function handleLogin(event) {
+  event.preventDefault();
+  var email = document.getElementById('loginEmail').value.trim();
+  var password = document.getElementById('loginPassword').value;
+  var msg = document.getElementById('loginMessage');
+  
+  if (!email || !password) {
+    msg.textContent = '请填写所有字段';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  var users = JSON.parse(localStorage.getItem('petAppUsers') || '[]');
+  console.log('[登录调试] 已注册用户列表:', users.length > 0 ? users.map(function(u){return u.email;}) : '(空)');
+  
+  // 先查邮箱是否存在
+  var foundUser = users.find(function(u) { return u.email === email; });
+  
+  if (!foundUser) {
+    msg.innerHTML = '该邮箱尚未注册，请先 <a onclick="switchToRegister()" style="color:#74B9FF;font-weight:600;cursor:pointer;">注册账号</a>';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  if (foundUser.password !== password) {
+    msg.textContent = '密码错误，请重新输入';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  localStorage.setItem('petAppCurrentUser', JSON.stringify({ username: foundUser.username, email: foundUser.email }));
+  msg.textContent = '登录成功！正在跳转...';
+  msg.className = 'auth-message success';
+  
+  setTimeout(function() {
+    closeLoginModal();
+    updateAuthUI();
+  }, 800);
+}
+
+function handleRegister(event) {
+  event.preventDefault();
+  var username = document.getElementById('registerUsername').value.trim();
+  var email = document.getElementById('registerEmail').value.trim();
+  var password = document.getElementById('registerPassword').value;
+  var confirmPassword = document.getElementById('registerConfirmPassword').value;
+  var msg = document.getElementById('registerMessage');
+  
+  if (!username || !email || !password || !confirmPassword) {
+    msg.textContent = '请填写所有字段';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  if (password.length < 6) {
+    msg.textContent = '密码长度至少6位';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  if (password !== confirmPassword) {
+    msg.textContent = '两次输入的密码不一致';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  if (!email.includes('@')) {
+    msg.textContent = '请输入有效的邮箱地址';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  var users = JSON.parse(localStorage.getItem('petAppUsers') || '[]');
+  if (users.find(function(u) { return u.email === email; })) {
+    msg.textContent = '该邮箱已被注册';
+    msg.className = 'auth-message error';
+    return;
+  }
+  
+  users.push({ username: username, email: email, password: password });
+  localStorage.setItem('petAppUsers', JSON.stringify(users));
+  console.log('[注册调试] 注册成功！当前用户列表:', JSON.parse(localStorage.getItem('petAppUsers')).map(function(u){return u.email;}));
+  
+  localStorage.setItem('petAppCurrentUser', JSON.stringify({ username: username, email: email }));
+  msg.textContent = '🎉 注册成功！欢迎加入毛孩守护站';
+  msg.className = 'auth-message success';
+  
+  setTimeout(function() {
+    closeRegisterModal();
+    updateAuthUI();
+  }, 800);
+}
+
+function handleLogout() {
+  localStorage.removeItem('petAppCurrentUser');
+  updateAuthUI();
+}
+
+function updateAuthUI() {
+  var currentUser = JSON.parse(localStorage.getItem('petAppCurrentUser') || 'null');
+  var loginBtn = document.querySelector('.user-actions .btn-outline');
+  var registerBtn = document.querySelector('.user-actions .btn-primary');
+  var userInfo = document.querySelector('.user-info');
+  var userName = document.querySelector('.user-name');
+  var userAvatar = document.querySelector('.user-avatar');
+  
+  if (currentUser) {
+    if (loginBtn) loginBtn.classList.add('hide');
+    if (registerBtn) registerBtn.classList.add('hide');
+    if (userInfo) {
+      userInfo.classList.add('show');
+      if (userName) userName.textContent = currentUser.username;
+      if (userAvatar) userAvatar.textContent = currentUser.username.charAt(0).toUpperCase();
+    }
+  } else {
+    if (loginBtn) loginBtn.classList.remove('hide');
+    if (registerBtn) registerBtn.classList.remove('hide');
+    if (userInfo) userInfo.classList.remove('show');
+  }
+}
+
+// 点击遮罩关闭
+(function() {
+  var loginModal = document.getElementById('loginModal');
+  var registerModal = document.getElementById('registerModal');
+  if (loginModal) {
+    loginModal.addEventListener('click', function(e) {
+      if (e.target === this) closeLoginModal();
+    });
+  }
+  if (registerModal) {
+    registerModal.addEventListener('click', function(e) {
+      if (e.target === this) closeRegisterModal();
+    });
+  }
+})();
+
+// 检查登录状态（页面加载时）
+updateAuthUI();
+
+// ========== 服务器状态自动检测 ==========
+let serverCheckTimer = null;
+
+function dismissServerBar() {
+  const bar = document.getElementById('serverStatusBar');
+  if (bar) bar.style.display = 'none';
+  document.body.classList.remove('status-bar-show');
+}
+
+function showServerBar(online) {
+  const bar = document.getElementById('serverStatusBar');
+  if (!bar) return;
+  bar.className = 'server-status-bar ' + (online ? 'online' : 'offline');
+  bar.style.display = 'flex';
+  if (online) {
+    document.body.classList.add('status-bar-show');
+    // 在线：2.5秒后自动消失
+    setTimeout(dismissServerBar, 3000);
+  } else {
+    document.body.classList.add('status-bar-show');
+  }
+}
+
+async function checkServer() {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3000);
+    const resp = await fetch('/api/health', {
+      method: 'GET',
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+    if (resp.ok) {
+      showServerBar(true);
+      return true;
+    }
+  } catch (e) {}
+  showServerBar(false);
+  return false;
+}
+
+// 页面加载时立即检测
+checkServer();
+
+// 每30秒重新检测一次
+serverCheckTimer = setInterval(checkServer, 30000);
+
+// 当用户点击"刷新重试"时重新检测
+const retryBtn = document.querySelector('.server-status-bar .status-btn');
+if (retryBtn) {
+  retryBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const bar = document.getElementById('serverStatusBar');
+    if (bar) {
+      bar.querySelector('.status-text').textContent = '正在检测服务器...';
+    }
+    checkServer().then(ok => {
+      const textEl = document.getElementById('serverStatusText');
+      if (ok) {
+        if (textEl) textEl.textContent = '服务器已连接，AI 管家功能可用！';
+      } else {
+        if (textEl) textEl.textContent = '未检测到服务器，AI 管家功能暂不可用。请双击运行「启动宠物管家网站.bat」启动服务。';
+      }
+    });
+  });
+}
+</script>
+
+<!-- 提醒添加/编辑模态框 -->
+<div class="reminder-modal-overlay" id="reminderModal">
+  <div class="reminder-modal">
+    <h3 id="reminderModalTitle">📋 添加养护提醒</h3>
+    <input type="hidden" id="reminderEditId" value="">
+    <label>提醒类型</label>
+    <select id="reminderType">
+      <option value="🍖">🍖 喂食提醒</option>
+      <option value="💊">💊 疫苗提醒</option>
+      <option value="🐾">🐾 驱虫提醒</option>
+      <option value="🩺">🩺 体检提醒</option>
+      <option value="✂️">✂️ 美容护理</option>
+      <option value="🎓">🎓 训练提醒</option>
+      <option value="💧">💧 换水/清洁</option>
+      <option value="📅">📅 自定义</option>
+    </select>
+    <label>提醒标题</label>
+    <input type="text" id="reminderTitle" placeholder="例如：金毛第三针疫苗">
+    <label>提醒日期</label>
+    <input type="date" id="reminderDate">
+    <label>提醒时间</label>
+    <input type="time" id="reminderTime" value="09:00">
+    <label>备注（可选）</label>
+    <textarea id="reminderNote" rows="2" placeholder="添加更多说明..."></textarea>
+    <div class="btn-row">
+      <button class="btn-cancel" onclick="closeReminderModal()">取消</button>
+      <button class="btn-save" onclick="saveReminder()">保存提醒</button>
+    </div>
+  </div>
+</div>
+
+<!-- 文章详情弹窗 -->
+<div class="article-detail-overlay" id="articleDetailOverlay" onclick="if(event.target===this)closeArticleDetail()">
+  <div class="article-detail-modal">
+    <div class="article-detail-header">
+      <h3 id="articleDetailTitle">文章标题</h3>
+      <button class="article-detail-close" onclick="closeArticleDetail()">✕</button>
+    </div>
+    <div class="article-detail-body" id="articleDetailContent"></div>
+  </div>
+</div>
+
+<!-- 登录模态框 -->
+<div class="auth-modal-overlay" id="loginModal">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeLoginModal()">✕</button>
+    <h3>欢迎回来 🐾</h3>
+    <p class="subtitle">登录你的宠物管家账号</p>
+    <form onsubmit="handleLogin(event)">
+      <label>邮箱</label>
+      <input type="email" id="loginEmail" placeholder="请输入邮箱" required>
+      <label>密码</label>
+      <input type="password" id="loginPassword" placeholder="请输入密码" required>
+      <div class="auth-message" id="loginMessage"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-cancel" onclick="closeLoginModal()">取消</button>
+        <button type="submit" class="btn-submit">登录</button>
+      </div>
+    </form>
+    <div class="auth-switch">
+      还没有账号？<a onclick="switchToLogin()">立即注册</a>
+    </div>
+  </div>
+</div>
+
+<!-- 注册模态框 -->
+<div class="auth-modal-overlay" id="registerModal">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeRegisterModal()">✕</button>
+    <h3>加入宠物管家 🎉</h3>
+    <p class="subtitle">创建你的账号，开启科学养宠之旅</p>
+    <form onsubmit="handleRegister(event)">
+      <label>用户名</label>
+      <input type="text" id="registerUsername" placeholder="请输入用户名" required>
+      <label>邮箱</label>
+      <input type="email" id="registerEmail" placeholder="请输入邮箱" required>
+      <label>密码</label>
+      <input type="password" id="registerPassword" placeholder="请输入密码（至少6位）" required minlength="6">
+      <label>确认密码</label>
+      <input type="password" id="registerConfirmPassword" placeholder="请再次输入密码" required>
+      <div class="auth-message" id="registerMessage"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-cancel" onclick="closeRegisterModal()">取消</button>
+        <button type="submit" class="btn-submit">注册</button>
+      </div>
+    </form>
+    <div class="auth-switch">
+      已有账号？<a onclick="switchToRegister()">立即登录</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

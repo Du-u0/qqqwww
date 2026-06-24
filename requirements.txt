@@ -1,0 +1,4 @@
+flask
+flask-cors
+duckduckgo-search>=8.1.1
+baidusearch>=1.0.3
